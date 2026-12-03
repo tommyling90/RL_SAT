@@ -45,6 +45,7 @@ static IntOption     opt_restart_first     (_cat, "rfirst",      "The base resta
 static DoubleOption  opt_restart_inc       (_cat, "rinc",        "Restart interval increase factor", 2, DoubleRange(1, false, HUGE_VAL, false));
 static DoubleOption  opt_garbage_frac      (_cat, "gc-frac",     "The fraction of wasted memory allowed before a garbage collection is triggered",  0.20, DoubleRange(0, false, HUGE_VAL, false));
 static IntOption     opt_min_learnts_lim   (_cat, "min-learnts", "Minimum learnt clause limit",  0, IntRange(0, INT32_MAX));
+static BoolOption    opt_last_uip          (_cat, "last-uip",    "Use Last-UIP conflict analysis for every conflict (standalone evaluation)", false);
 
 
 //=================================================================================================
@@ -67,6 +68,7 @@ Solver::Solver() :
   , rnd_init_act     (opt_rnd_init_act)
   , garbage_frac     (opt_garbage_frac)
   , min_learnts_lim  (opt_min_learnts_lim)
+  , last_uip         (opt_last_uip)
   , restart_first    (opt_restart_first)
   , restart_inc      (opt_restart_inc)
 
@@ -276,6 +278,9 @@ Lit Solver::pickBranchLit()
 }
 
 void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Action action) {
+    // temporary, until RL::Action has a Last-UIP value
+    if (last_uip) { analyzeLastUIP(confl, out_learnt, out_btlevel); return; }
+
     switch (action) {
         case RL::Action::FirstUIP:
             analyzeFirstUIP(confl, out_learnt, out_btlevel);
