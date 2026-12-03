@@ -45,6 +45,7 @@ static IntOption     opt_restart_first     (_cat, "rfirst",      "The base resta
 static DoubleOption  opt_restart_inc       (_cat, "rinc",        "Restart interval increase factor", 2, DoubleRange(1, false, HUGE_VAL, false));
 static DoubleOption  opt_garbage_frac      (_cat, "gc-frac",     "The fraction of wasted memory allowed before a garbage collection is triggered",  0.20, DoubleRange(0, false, HUGE_VAL, false));
 static IntOption     opt_min_learnts_lim   (_cat, "min-learnts", "Minimum learnt clause limit",  0, IntRange(0, INT32_MAX));
+static BoolOption    opt_last_uip          (_cat, "last-uip",    "Use Last-UIP conflict analysis for every conflict (standalone evaluation)", false);
 
 
 //=================================================================================================
@@ -67,6 +68,7 @@ Solver::Solver() :
   , rnd_init_act     (opt_rnd_init_act)
   , garbage_frac     (opt_garbage_frac)
   , min_learnts_lim  (opt_min_learnts_lim)
+  , last_uip         (opt_last_uip)
   , restart_first    (opt_restart_first)
   , restart_inc      (opt_restart_inc)
 
@@ -276,6 +278,9 @@ Lit Solver::pickBranchLit()
 }
 
 void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Action action) {
+    // temporary, until RL::Action has a Last-UIP value
+    if (last_uip) { analyzeLastUIP(confl, out_learnt, out_btlevel); return; }
+
     switch (action) {
         case RL::Action::FirstUIP:
             analyzeFirstUIP(confl, out_learnt, out_btlevel);
@@ -395,6 +400,137 @@ void Solver::analyzeFirstUIP(CRef confl, vec<Lit>& out_learnt, int& out_btlevel)
     }
 
     for (int j = 0; j < analyze_toclear.size(); j++) seen[var(analyze_toclear[j])] = 0;    // ('seen[]' is now cleared)
+}
+
+
+// Last-UIP: like analyzeFirstUIP, but keeps resolving until the decision of the conflict level
+void Solver::analyzeLastUIP(CRef confl, vec<Lit>& out_learnt, int& out_btlevel)
+{
+    int pathC = 0;
+    Lit p     = lit_Undef;
+
+    // Generate conflict clause:
+    //
+    out_learnt.push();      // (leave room for the asserting literal)
+    int index   = trail.size() - 1;
+
+    do{
+        assert(confl != CRef_Undef); // (otherwise should be UIP)
+        Clause& c = ca[confl];
+
+        if (c.learnt())
+            claBumpActivity(c);
+
+        for (int j = (p == lit_Undef) ? 0 : 1; j < c.size(); j++){
+            Lit q = c[j];
+
+            if (!seen[var(q)] && level(var(q)) > 0){
+                varBumpActivity(var(q));
+                seen[var(q)] = 1;
+                if (level(var(q)) >= decisionLevel())
+                    pathC++;
+                else
+                    out_learnt.push(q);
+            }
+        }
+        
+        // Select next clause to look at:
+        assert(pathC > 0);
+        while (!seen[var(trail[index--])]);
+        p     = trail[index+1];
+        confl = reason(var(p));
+        seen[var(p)] = 0;
+        pathC--;
+
+    }while (pathC > 0 || confl != CRef_Undef);   // stop at the decision (only literal of this level without a reason)
+
+#ifndef NDEBUG
+    const Lit decision_lit = trail[trail_lim[decisionLevel()-1]];
+#endif
+    assert(p == decision_lit);
+    out_learnt[0] = ~p;
+
+    // From here: same code as analyzeFirstUIP (minimization and backtrack level)
+
+    // Simplify conflict clause:
+    //
+    int i, j;
+    out_learnt.copyTo(analyze_toclear);
+    if (ccmin_mode == 2){
+        for (i = j = 1; i < out_learnt.size(); i++)
+            if (reason(var(out_learnt[i])) == CRef_Undef || !litRedundant(out_learnt[i]))
+                out_learnt[j++] = out_learnt[i];
+        
+    }else if (ccmin_mode == 1){
+        for (i = j = 1; i < out_learnt.size(); i++){
+            Var x = var(out_learnt[i]);
+
+            if (reason(x) == CRef_Undef)
+                out_learnt[j++] = out_learnt[i];
+            else{
+                Clause& c = ca[reason(var(out_learnt[i]))];
+                for (int k = 1; k < c.size(); k++)
+                    if (!seen[var(c[k])] && level(var(c[k])) > 0){
+                        out_learnt[j++] = out_learnt[i];
+                        break; }
+            }
+        }
+    }else
+        i = j = out_learnt.size();
+
+    max_literals += out_learnt.size();
+    out_learnt.shrink(i - j);
+    tot_literals += out_learnt.size();
+
+    // Find correct backtrack level:
+    //
+    if (out_learnt.size() == 1)
+        out_btlevel = 0;
+    else{
+        int max_i = 1;
+        // Find the first literal assigned at the next-highest level:
+        for (int i = 2; i < out_learnt.size(); i++)
+            if (level(var(out_learnt[i])) > level(var(out_learnt[max_i])))
+                max_i = i;
+        // Swap-in this literal at index 1:
+        Lit p             = out_learnt[max_i];
+        out_learnt[max_i] = out_learnt[1];
+        out_learnt[1]     = p;
+        out_btlevel       = level(var(p));
+    }
+
+    for (int j = 0; j < analyze_toclear.size(); j++) seen[var(analyze_toclear[j])] = 0;    // ('seen[]' is now cleared)
+
+#ifndef NDEBUG
+    // Debug only: check the learnt clause
+    {
+        const int d = decisionLevel();
+        assert(out_learnt[0] == ~decision_lit);
+
+        for (int k = trail_lim[d-1]; k < trail.size(); k++)
+            assert(!seen[var(trail[k])]);
+
+        for (int k = 0; k < out_learnt.size(); k++){
+            Var v = var(out_learnt[k]);
+            assert(value(out_learnt[k]) == l_False);
+            if (k == 0) assert(level(v) == d);
+            else        assert(level(v) <  d);
+            assert(level(v) > 0);
+            assert(!seen[v]);       // no repeated variable
+            seen[v] = 1;
+        }
+        for (int k = 0; k < out_learnt.size(); k++)
+            seen[var(out_learnt[k])] = 0;
+
+        if (out_learnt.size() == 1)
+            assert(out_btlevel == 0);
+        else{
+            assert(out_btlevel == level(var(out_learnt[1])));
+            for (int k = 2; k < out_learnt.size(); k++)
+                assert(level(var(out_learnt[k])) <= out_btlevel);
+        }
+    }
+#endif
 }
 
 
