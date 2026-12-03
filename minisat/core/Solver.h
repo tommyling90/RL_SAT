@@ -250,6 +250,8 @@ protected:
     void     analyze          (CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Action action);    // (bt = backtrack)
     // original analyze in MiniSAT
     void     analyzeFirstUIP  (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
+    // Last-UIP: like analyzeFirstUIP, but stops at the decision of the conflict level
+    void     analyzeLastUIP   (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
     // TODO: add the second algo, should have the same out (out_learnt, out_learnt[0], out_btlevel)
     void     analyzeFinal     (Lit p, LSet& out_conflict);                             // COULD THIS BE IMPLEMENTED BY THE ORDINARIY "analyze" BY SOME REASONABLE GENERALIZATION?
     bool     litRedundant     (Lit p);                                                 // (helper method for 'analyze()')
