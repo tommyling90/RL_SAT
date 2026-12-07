@@ -7,6 +7,8 @@
 
 #include <array>
 #include <random>
+#include <cstdint>
+#include <string>
 
 #include "minisat/rl/RLTypes.h"
 
@@ -15,23 +17,32 @@ namespace RL {
 
 class QAgent {
 public:
-    explicit QAgent(const AgentConfig& config = AgentConfig{})
-        : config_(config), rng_(config.seed) {}
+    explicit QAgent(const AgentConfig& config = AgentConfig{});
 
     Action selectAction(State state);
 
     // update Q-table
     void update(State state, Action action, double reward, State nextState, bool terminal);
 
+    void setTraining(bool training);
+
     // Q-table value lookup
     double qValue(State state, Action action) const;
+
+    // sauvegarder Q-values et update counts pour entraîner davantage
+    bool save(const std::string& path) const;
+    bool load(const std::string& path);
 
 private:
     using QRow = std::array<double, ActionCount>;
     using QTable = std::array<QRow, StateCount>;
 
+    using CountRow = std::array<std::uint64_t, ActionCount>;
+    using CountTable = std::array<CountRow, StateCount>;
+
     AgentConfig config_;
     QTable q_{};
+    CountTable updates_{};
     std::mt19937 rng_;
 };
 

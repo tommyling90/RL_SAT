@@ -285,9 +285,8 @@ void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Act
         case RL::Action::FirstUIP:
             analyzeFirstUIP(confl, out_learnt, out_btlevel);
             return;
-        case RL::Action::AlternativeCut:
-            //TODO: Replace with the second cut algo. Currently still using 1UIP
-            analyzeFirstUIP(confl, out_learnt, out_btlevel);
+        case RL::Action::LastUIP:
+            analyzeLastUIP(confl, out_learnt, out_btlevel);
             return;
         default:
             assert(false && "Invalid RL cut action");
