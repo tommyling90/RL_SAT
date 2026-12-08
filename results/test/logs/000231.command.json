@@ -1,0 +1,9 @@
+[
+  "/Users/Tommyling/Documents/OptComb/MiniSat_RL/cmake-build-debug/minisat_core",
+  "-verb=0",
+  "-rnd-seed=42",
+  "-rl-budget=10000",
+  "-rl-depth=10",
+  "-rl-lbd=5",
+  "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0072.cnf"
+]

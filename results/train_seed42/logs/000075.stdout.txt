@@ -1,0 +1,2 @@
+c EXPERIMENT {"status":"UNSAT","conflicts":282,"decisions":321,"propagations":4983,"solve_wall_seconds":0.0041151249999999999,"solve_cpu_seconds":0.0041009999999999996,"rl_enabled":true,"total_reward":-281,"terminal_reward":0,"has_terminal_reward":true,"first_uip":97,"last_uip":184}
+UNSATISFIABLE

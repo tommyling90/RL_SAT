@@ -1,0 +1,5 @@
+conflict,state,action,depth,previous_lbd,learnt_lbd,learnt_size,backtrack
+1,0,0,3,0,2,2,2
+2,0,0,7,2,7,8,6
+3,1,0,9,7,3,3,5
+4,0,0,10,3,6,9,9

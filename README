@@ -1,60 +1,107 @@
-TODO: TO EDIT OUR OWN README
+# RL_SAT
 
-================================================================================
-Quick Install
+MiniSAT with Q-learning to select between First-UIP and Last-UIP
+during conflict analysis.
 
-- Decide where to install the files . The simplest approach is to use
-  GNU standard locations and just set a "prefix" for the root install
-  directory (reffered to as $PREFIX below). More control can be
-  achieved by overriding other of the GNU standard install locations
-  (includedir, bindir, etc). Configuring with just a prefix:
+SAT solving and Q-learning run in C++.
+Python scripts run batches of experiments and save results.
+Python 3 is required. The scripts use only Python's standard library.
 
-  > make config prefix=$PREFIX
+## Train
 
-- Compiling and installing:
+Run from the repository root:
 
-  > make install
+```bash
+python3 scripts/train_rl.py \
+  --solver cmake-build-debug/minisat_core \
+  --instances benchmarks/train \
+  --out results/train_seed42 \
+  --epochs 10 \
+  --budget 10000 \
+  --seed 42 \
+  --trace
+```
 
-================================================================================
-Configuration
+- One episode solves one CNF.
+- One epoch processes every training CNF once.
+- The Q-table is preserved between episodes and epochs.
+- `--budget` limits conflicts per episode using MiniSAT's budget checks.
+- `--trace` records individual cut choices.
+- Use a new `--out` directory for each experiment.
 
-- Multiple configuration steps can be joined into one call to "make
-  config" by appending multiple variable assignments on the same line.
+Defaults: epsilon=0.1, gamma=0.9, depth threshold=10,
+LBD threshold=5, budget penalty=-10.
 
-- The configuration is stored in the file "config.mk". Look here if
-  you want to know what the current configuration looks like.
+## Evaluate
 
-- To reset from defaults simply remove the "config.mk" file or call
-  "make distclean".
+Compare First-UIP, Last-UIP and the frozen RL policy:
 
-- Recompilation can be done without the configuration step.
+```bash
+python3 scripts/run_experiments.py \
+  --solver cmake-build-debug/minisat_core \
+  --instances benchmarks/test \
+  --tables results/train_seed42/qtable.txt \
+  --out results/test_seed42 \
+  --budget 10000
+```
 
-  [ TODO: describe configartion possibilities for compile flags / modes ]
+Evaluation does not update the Q-table.
+For tuning, use `benchmarks/val` instead of the final test set.
 
-================================================================================
-Building
+For timing comparisons, build Release and use
+`cmake-build-release/minisat_core`. Leave `--trace` disabled.
 
-  [ TODO: describe seperate build modes ]
+## Results
 
-================================================================================
-Install
+Results are saved in the directory specified by `--out`.
 
-  [ TODO: ? ]
+| File / directory | Contents |
+|---|---|
+| `episodes.csv` | Per-instance status, conflicts, time, rewards and cut counts |
+| `config.json` | Experiment configuration and file/version information |
+| `logs/` | Commands, stdout and stderr |
+| `traces/` | Individual cut choices, when `--trace` is enabled |
 
-================================================================================
-Directory Overview:
+Additional training outputs:
 
-minisat/mtl/            Mini Template Library
-minisat/utils/          Generic helper code (I/O, Parsing, CPU-time, etc)
-minisat/core/           A core version of the solver
-minisat/simp/           An extended solver with simplification capabilities
-doc/                    Documentation
-README
-LICENSE
+| File / directory | Contents |
+|---|---|
+| `qtable.txt` | Final Q-table |
+| `qvalues.csv` | Q-values and update counts after each episode |
+| `checkpoints/` | Q-table saved after each epoch |
 
-================================================================================
-Examples:
+Additional evaluation output:
 
-Run minisat with same heuristics as version 2.0:
+| File | Contents |
+|---|---|
+| `summary.csv` | Solved ratio, timing and conflict ratio against First-UIP |
 
-> minisat <cnf-file> -no-luby -rinc=1.5 -phase-saving=0 -rnd-freq=0.02
+Start with `episodes.csv` for training and `summary.csv` for evaluation.
+
+Status values:
+- `SAT`: satisfiable.
+- `UNSAT`: unsatisfiable; this is a normal result.
+- `INDETERMINATE`: unfinished, such as reaching the budget.
+
+Trace actions: `0 = First-UIP`, `1 = Last-UIP`.
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `minisat/core/Main.cc` | CLI options, CNF input and episode output |
+| `minisat/core/Solver.h/.cc` | CDCL solver, cut selection and RL integration |
+| `minisat/rl/RLTypes.h` | States, actions and configuration |
+| `minisat/rl/QAgent.h/.cpp` | Tabular Q-learning and table save/load |
+| `minisat/mtl/` | MiniSAT data structures |
+| `minisat/utils/` | Options, parsing and system utilities |
+| `minisat/simp/` | MiniSAT simplification solver |
+| `scripts/train_rl.py` | Training runner |
+| `scripts/run_experiments.py` | Baseline and frozen-policy evaluation |
+| `scripts/experiment_io.py` | Shared experiment logging |
+| `scripts/make_cnf.py` | Random 3-SAT dataset generator |
+| `benchmarks/` | Training, validation, test and smoke-test CNFs |
+| `results/` | Experiment outputs |
+| `CMakeLists.txt` | Build configuration |
+
+Rebuild the executable after changing C++ files.

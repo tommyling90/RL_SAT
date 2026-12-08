@@ -1,0 +1,18 @@
+[
+  "/Users/Tommyling/Documents/OptComb/MiniSat_RL/cmake-build-debug/minisat_core",
+  "-verb=0",
+  "-rnd-seed=42",
+  "-rl",
+  "-rl-train",
+  "-rl-output=/Users/Tommyling/Documents/OptComb/MiniSat_RL/results/train_seed42/qtable.txt",
+  "-rl-budget=10000",
+  "-rl-seed=595521585",
+  "-rl-depth=10",
+  "-rl-lbd=5",
+  "-rl-epsilon=0.1",
+  "-rl-gamma=0.9",
+  "-rl-penalty=-10",
+  "-rl-input=/Users/Tommyling/Documents/OptComb/MiniSat_RL/results/train_seed42/qtable.txt",
+  "-trace-file=/Users/Tommyling/Documents/OptComb/MiniSat_RL/results/train_seed42/traces/000307.csv",
+  "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/train/random3sat_n75_0052.cnf"
+]

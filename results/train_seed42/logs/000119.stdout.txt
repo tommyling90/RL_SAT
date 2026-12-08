@@ -1,0 +1,2 @@
+c EXPERIMENT {"status":"SAT","conflicts":86,"decisions":102,"propagations":1201,"solve_wall_seconds":0.0010473749999999999,"solve_cpu_seconds":0.001047,"rl_enabled":true,"total_reward":-86,"terminal_reward":0,"has_terminal_reward":true,"first_uip":29,"last_uip":57}
+SATISFIABLE
