@@ -160,6 +160,24 @@ public:
     uint64_t solves, starts, decisions, rnd_decisions, propagations, conflicts;
     uint64_t dec_vars, num_clauses, num_learnts, clauses_literals, learnts_literals, max_literals, tot_literals;
 
+    struct EpisodeStats {
+        double total_reward = 0.0;
+        double terminal_reward = 0.0;
+        bool has_terminal_reward = false;
+        uint64_t first_uip = 0;
+        uint64_t last_uip = 0;
+    };
+
+    const EpisodeStats& episodeStats() const
+    {
+        return rl_stats;
+    }
+
+    void setConflictTrace(FILE* file)
+    {
+        rl_trace = file;
+    }
+
 protected:
 
     // Helper structures:
@@ -308,6 +326,10 @@ protected:
     // Returns a random integer 0 <= x < size. Seed must never be 0.
     static inline int irand(double& seed, int size) {
         return (int)(drand(seed) * size); }
+
+    EpisodeStats rl_stats;
+
+    FILE* rl_trace = nullptr;
 
     RL::QAgent* rl_agent = nullptr;
     int rl_depth_threshold = 10;

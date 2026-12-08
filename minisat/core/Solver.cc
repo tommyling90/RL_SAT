@@ -19,6 +19,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 **************************************************************************************************/
 
 #include <math.h>
+#include <vector>
 
 #include "minisat/mtl/Alg.h"
 #include "minisat/mtl/Sort.h"
@@ -871,6 +872,7 @@ lbool Solver::search(int nof_conflicts)
                 if (rl_pending) {
                     rl_agent->update(rl_previous_state, rl_previous_action, -1.0, state, false);
                 }
+                rl_stats.total_reward -= 1.0;
 
                 action = rl_agent->selectAction(state);
 
@@ -881,8 +883,33 @@ lbool Solver::search(int nof_conflicts)
 
             analyze(confl, learnt_clause, backtrack_level, action);
 
-            if (rl_agent != nullptr) {
+            if (action == RL::Action::FirstUIP)
+                ++rl_stats.first_uip;
+            else
+                ++rl_stats.last_uip;
+
+            const int previousLBD = rl_last_lbd;
+
+            if (rl_agent != nullptr || rl_trace != nullptr) {
                 rl_last_lbd = learnedLBD(learnt_clause);
+            }
+
+            if (rl_trace != nullptr) {
+                fprintf(
+                    rl_trace,
+                    "%llu,%d,%d,%d,%d,%d,%d,%d\n",
+                    (unsigned long long)conflicts,
+                    (int)RL::makeState(
+                        decisionLevel(),
+                        previousLBD,
+                        rl_depth_threshold,
+                        rl_lbd_threshold),
+                    (int)action,
+                    decisionLevel(),
+                    previousLBD,
+                    rl_last_lbd,
+                    learnt_clause.size(),
+                    backtrack_level);
             }
 
             cancelUntil(backtrack_level);
@@ -1004,9 +1031,46 @@ static double luby(double y, int x){
     return pow(y, seq);
 }
 
+int Solver::learnedLBD(const vec<Lit>& clause) const {
+    std::vector<unsigned char> levels(decisionLevel() + 1, 0);
+
+    int lbd = 0;
+
+    for (int i = 0; i < clause.size(); ++i) {
+        const int d = level(var(clause[i]));
+        if (!levels[d]) {
+            levels[d] = 1;
+            ++lbd;
+        }
+    }
+    return lbd;
+}
+
+void Solver::finishRLEpisode(lbool status) {
+    if (rl_agent != nullptr && rl_pending) {
+        const double reward = status == l_Undef ? rl_budget_penalty : 0.0;
+
+        rl_agent->update(rl_previous_state, rl_previous_action, reward, rl_previous_state, true);
+
+        rl_stats.total_reward += reward;
+        rl_stats.terminal_reward = reward;
+        rl_stats.has_terminal_reward = true;
+    }
+
+    rl_pending = false;
+}
+
 // NOTE: assumptions passed in member-variable 'assumptions'.
 lbool Solver::solve_()
 {
+    rl_pending = false;
+    rl_last_lbd = 0;
+    rl_stats = EpisodeStats{};
+
+    model.clear();
+    conflict.clear();
+    if (!ok) return l_False;
+
     model.clear();
     conflict.clear();
     if (!ok) return l_False;
@@ -1050,6 +1114,7 @@ lbool Solver::solve_()
     }else if (status == l_False && conflict.size() == 0)
         ok = false;
 
+    finishRLEpisode(status);
     cancelUntil(0);
     return status;
 }

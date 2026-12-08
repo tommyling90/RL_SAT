@@ -21,6 +21,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 #include <errno.h>
 #include <zlib.h>
 #include <memory>
+#include <chrono>
 
 #include "minisat/utils/System.h"
 #include "minisat/utils/ParseUtils.h"
@@ -105,6 +106,11 @@ int main(int argc, char** argv)
         StringOption rlOutput(
             "RL", "rl-output", "Training Q-table output.", "");
 
+        StringOption traceFile(
+            "RL",
+            "trace-file",
+            "Optional per-conflict CSV path.",
+            "");
         parseOptions(argc, argv, true);
 
         std::unique_ptr<RL::QAgent> agent;
@@ -144,10 +150,73 @@ int main(int argc, char** argv)
         };
         Solver S;
 
-        if (agent)
-            S.setRLAgent(agent.get(), rlDepth, rlLBD, rlPenalty);
+        S.setRLAgent(agent.get(), rlDepth, rlLBD, rlPenalty);
         if (rlBudget > 0)
             S.setConfBudget(rlBudget);
+
+        auto closeTrace = [](FILE* file) { fclose(file); };
+        std::unique_ptr<FILE, decltype(closeTrace)> trace(nullptr, closeTrace);
+
+        if (((const char*)traceFile)[0]) {
+            trace.reset(fopen((const char*)traceFile, "w"));
+
+            if (!trace) {
+                fprintf(stderr, "ERROR: Cannot open conflict trace.\n");
+                return 1;
+            }
+
+            fprintf(
+                trace.get(),
+                "conflict,state,action,depth,previous_lbd,"
+                "learnt_lbd,learnt_size,backtrack\n");
+
+            S.setConflictTrace(trace.get());
+        }
+
+        using Clock = std::chrono::steady_clock;
+        Clock::time_point solveStart;
+        double solveCPUStart = 0.0;
+
+        auto reportEpisode = [&](lbool status) -> bool {
+            const double seconds =
+                std::chrono::duration<double>(
+                    Clock::now() - solveStart).count();
+
+            const double cpuSeconds = cpuTime() - solveCPUStart;
+
+            if (trace &&
+                (fflush(trace.get()) != 0 || ferror(trace.get())))
+            {
+                fprintf(stderr, "ERROR: Cannot write conflict trace.\n");
+                return false;
+            }
+
+            const auto& e = S.episodeStats();
+
+            printf(
+                "c EXPERIMENT {\"status\":\"%s\","
+                "\"conflicts\":%llu,\"decisions\":%llu,"
+                "\"propagations\":%llu,\"solve_wall_seconds\":%.17g,"
+                "\"solve_cpu_seconds\":%.17g,\"rl_enabled\":%s,"
+                "\"total_reward\":%.17g,\"terminal_reward\":%.17g,"
+                "\"has_terminal_reward\":%s,"
+                "\"first_uip\":%llu,\"last_uip\":%llu}\n",
+                status == l_True ? "SAT"
+                    : status == l_False ? "UNSAT" : "INDETERMINATE",
+                (unsigned long long)S.conflicts,
+                (unsigned long long)S.decisions,
+                (unsigned long long)S.propagations,
+                seconds,
+                cpuSeconds,
+                agent ? "true" : "false",
+                e.total_reward,
+                e.terminal_reward,
+                e.has_terminal_reward ? "true" : "false",
+                (unsigned long long)e.first_uip,
+                (unsigned long long)e.last_uip);
+
+            return true;
+        };
 
         double initial_time = cpuTime();
 
@@ -189,7 +258,10 @@ int main(int argc, char** argv)
         // Change to signal-handlers that will only notify the solver and allow it to terminate
         // voluntarily:
         sigTerm(SIGINT_interrupt);
-       
+
+        solveStart = Clock::now();
+        solveCPUStart = cpuTime();
+
         if (!S.simplify()){
             if (res != NULL) fprintf(res, "UNSAT\n"), fclose(res);
             if (S.verbosity > 0){
@@ -198,12 +270,14 @@ int main(int argc, char** argv)
                 S.printStats();
                 printf("\n"); }
             printf("UNSATISFIABLE\n");
+            if (!reportEpisode(l_False)) return 1;
             if (!saveAgent()) return 1;
             exit(20);
         }
         
         vec<Lit> dummy;
         lbool ret = S.solveLimited(dummy);
+        if (!reportEpisode(ret)) return 1;
         if (!saveAgent()) return 1;
         if (S.verbosity > 0){
             S.printStats();
