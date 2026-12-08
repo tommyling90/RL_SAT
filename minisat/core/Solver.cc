@@ -278,9 +278,6 @@ Lit Solver::pickBranchLit()
 }
 
 void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Action action) {
-    // temporary, until RL::Action has a Last-UIP value
-    if (last_uip) { analyzeLastUIP(confl, out_learnt, out_btlevel); return; }
-
     switch (action) {
         case RL::Action::FirstUIP:
             analyzeFirstUIP(confl, out_learnt, out_btlevel);
@@ -290,6 +287,7 @@ void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Act
             return;
         default:
             assert(false && "Invalid RL cut action");
+            analyzeFirstUIP(confl, out_learnt, out_btlevel);
             return;
     }
 }
@@ -865,14 +863,27 @@ lbool Solver::search(int nof_conflicts)
 
             learnt_clause.clear();
 
-            // TODO: replace with qAgent.selectAction(state) after state extraction is implemented
-            // should be something like const RL::Action action = qAgent.selectAction(state); where state is some info extracted here
-            const RL::Action action = RL::Action::FirstUIP;
+            RL::Action action = last_uip ? RL::Action::LastUIP : RL::Action::FirstUIP;
+
+            if (rl_agent != nullptr) {
+                const RL::State state = RL::makeState(decisionLevel(), rl_last_lbd, rl_depth_threshold, rl_lbd_threshold);
+
+                if (rl_pending) {
+                    rl_agent->update(rl_previous_state, rl_previous_action, -1.0, state, false);
+                }
+
+                action = rl_agent->selectAction(state);
+
+                rl_previous_state = state;
+                rl_previous_action = action;
+                rl_pending = true;
+            }
+
             analyze(confl, learnt_clause, backtrack_level, action);
 
-            // TODO: turn off the below logging
-            printf("[conflict] count=%llu level=%d learnt_size=%d backtrack=%d\n",
-                (unsigned long long) conflicts, decisionLevel(), learnt_clause.size(), backtrack_level);
+            if (rl_agent != nullptr) {
+                rl_last_lbd = learnedLBD(learnt_clause);
+            }
 
             cancelUntil(backtrack_level);
 

@@ -28,7 +28,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 #include "minisat/utils/Options.h"
 #include "minisat/core/SolverTypes.h"
 #include "minisat/rl/RLTypes.h"
-
+#include "minisat/rl/QAgent.h"
 
 namespace Minisat {
 
@@ -42,6 +42,13 @@ public:
     //
     Solver();
     virtual ~Solver();
+
+    void setRLAgent(RL::QAgent* agent, int depthThreshold = 10, int lbdThreshold = 5, double budgetPenalty = -10.0) {
+        rl_agent = agent;
+        rl_depth_threshold = depthThreshold;
+        rl_lbd_threshold = lbdThreshold;
+        rl_budget_penalty = budgetPenalty;
+    }
 
     // Problem specification:
     //
@@ -253,7 +260,6 @@ protected:
     void     analyzeFirstUIP  (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
     // Last-UIP: like analyzeFirstUIP, but stops at the decision of the conflict level
     void     analyzeLastUIP   (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
-    // TODO: add the second algo, should have the same out (out_learnt, out_learnt[0], out_btlevel)
     void     analyzeFinal     (Lit p, LSet& out_conflict);                             // COULD THIS BE IMPLEMENTED BY THE ORDINARIY "analyze" BY SOME REASONABLE GENERALIZATION?
     bool     litRedundant     (Lit p);                                                 // (helper method for 'analyze()')
     lbool    search           (int nof_conflicts);                                     // Search for a given number of conflicts.
@@ -302,6 +308,20 @@ protected:
     // Returns a random integer 0 <= x < size. Seed must never be 0.
     static inline int irand(double& seed, int size) {
         return (int)(drand(seed) * size); }
+
+    RL::QAgent* rl_agent = nullptr;
+    int rl_depth_threshold = 10;
+    int rl_lbd_threshold = 5;
+    double rl_budget_penalty = -10.0;
+
+    bool rl_pending = false;
+    RL::State rl_previous_state = RL::State::ShallowLowLBD;
+    RL::Action rl_previous_action = RL::Action::FirstUIP;
+
+    int rl_last_lbd = 0;
+
+    int learnedLBD(const vec<Lit>& clause) const;
+    void finishRLEpisode(lbool status);
 };
 
 

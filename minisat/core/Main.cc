@@ -20,6 +20,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 
 #include <errno.h>
 #include <zlib.h>
+#include <memory>
 
 #include "minisat/utils/System.h"
 #include "minisat/utils/ParseUtils.h"
@@ -64,10 +65,90 @@ int main(int argc, char** argv)
         IntOption    cpu_lim("MAIN", "cpu-lim","Limit on CPU time allowed in seconds.\n", 0, IntRange(0, INT32_MAX));
         IntOption    mem_lim("MAIN", "mem-lim","Limit on memory usage in megabytes.\n", 0, IntRange(0, INT32_MAX));
         BoolOption   strictp("MAIN", "strict", "Validate DIMACS header during parsing.", false);
-        
+
+        BoolOption rlEnabled(
+            "RL", "rl", "Enable RL cut selection.", false);
+
+        BoolOption rlTrain(
+            "RL", "rl-train", "Enable exploration and updates.", false);
+
+        DoubleOption rlGamma(
+            "RL", "rl-gamma", "Discount factor.",
+            0.9, DoubleRange(0, true, 1, false));
+
+        DoubleOption rlEpsilon(
+            "RL", "rl-epsilon", "Exploration probability.",
+            0.1, DoubleRange(0, true, 1, true));
+
+        IntOption rlSeed(
+            "RL", "rl-seed", "Agent random seed.",
+            42, IntRange(0, INT32_MAX));
+
+        IntOption rlDepth(
+            "RL", "rl-depth", "Shallow/deep threshold.",
+            10, IntRange(0, INT32_MAX));
+
+        IntOption rlLBD(
+            "RL", "rl-lbd", "Low/high LBD threshold.",
+            5, IntRange(0, INT32_MAX));
+
+        IntOption rlBudget(
+            "RL", "rl-budget", "Conflict budget; zero means unlimited.",
+            0, IntRange(0, INT32_MAX));
+
+        DoubleOption rlPenalty(
+            "RL", "rl-penalty", "Terminal budget/interruption reward.", -10.0);
+
+        StringOption rlInput(
+            "RL", "rl-input", "Q-table to load.", "");
+
+        StringOption rlOutput(
+            "RL", "rl-output", "Training Q-table output.", "");
+
         parseOptions(argc, argv, true);
 
+        std::unique_ptr<RL::QAgent> agent;
+        if (rlEnabled) {
+            if (!rlTrain && !((const char*)rlInput)[0]) {
+                fprintf(stderr, "ERROR: RL evaluation requires -rl-input (Q-Table).\n");
+                return 1;
+            }
+
+            if (rlTrain && !((const char*)rlOutput)[0]) {
+                fprintf(stderr, "ERROR: RL training requires -rl-output to record Q-Table.\n");
+                return 1;
+            }
+
+            RL::AgentConfig config;
+            config.gamma = rlGamma;
+            config.epsilon = rlEpsilon;
+            config.seed = rlSeed;
+            config.training = rlTrain;
+
+            agent.reset(new RL::QAgent(config));
+
+            if (((const char*)rlInput)[0] && !agent->load((const char*)rlInput)) {
+                fprintf(stderr, "ERROR: Cannot load Q-table: %s\n", (const char*)rlInput);
+                return 1;
+            }
+        }
+
+        auto saveAgent = [&]() -> bool {
+            if (agent && rlTrain && !agent->save((const char*)rlOutput))
+            {
+                fprintf(stderr, "ERROR: Cannot save Q-table: %s\n", (const char*)rlOutput);
+                return false;
+            }
+
+            return true;
+        };
         Solver S;
+
+        if (agent)
+            S.setRLAgent(agent.get(), rlDepth, rlLBD, rlPenalty);
+        if (rlBudget > 0)
+            S.setConfBudget(rlBudget);
+
         double initial_time = cpuTime();
 
         S.verbosity = verb;
@@ -117,11 +198,13 @@ int main(int argc, char** argv)
                 S.printStats();
                 printf("\n"); }
             printf("UNSATISFIABLE\n");
+            if (!saveAgent()) return 1;
             exit(20);
         }
         
         vec<Lit> dummy;
         lbool ret = S.solveLimited(dummy);
+        if (!saveAgent()) return 1;
         if (S.verbosity > 0){
             S.printStats();
             printf("\n"); }

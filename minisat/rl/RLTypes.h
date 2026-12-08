@@ -37,6 +37,7 @@ struct AgentConfig {
     bool training = true;
 };
 
+    // TODO: les seuils à tester et choisir
 inline State makeState(int depth, int lastLBD, int depthThreshold = 10, int lbdThreshold = 5) {
     const bool deep = depth > depthThreshold;
     const bool highLBD = lastLBD > lbdThreshold;
