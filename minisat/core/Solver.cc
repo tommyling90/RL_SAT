@@ -871,8 +871,8 @@ lbool Solver::search(int nof_conflicts)
 
                 if (rl_pending) {
                     rl_agent->update(rl_previous_state, rl_previous_action, -1.0, state, false);
+                    rl_stats.total_reward -= 1.0;
                 }
-                rl_stats.total_reward -= 1.0;
 
                 action = rl_agent->selectAction(state);
 
@@ -1066,10 +1066,6 @@ lbool Solver::solve_()
     rl_pending = false;
     rl_last_lbd = 0;
     rl_stats = EpisodeStats{};
-
-    model.clear();
-    conflict.clear();
-    if (!ok) return l_False;
 
     model.clear();
     conflict.clear();

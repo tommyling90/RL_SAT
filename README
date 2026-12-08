@@ -99,7 +99,7 @@ Trace actions: `0 = First-UIP`, `1 = Last-UIP`.
 | `scripts/train_rl.py` | Training runner |
 | `scripts/run_experiments.py` | Baseline and frozen-policy evaluation |
 | `scripts/experiment_io.py` | Shared experiment logging |
-| `scripts/make_cnf.py` | Random 3-SAT dataset generator |
+| `scripts/generate_cnf.py` | Random 3-SAT dataset generator |
 | `benchmarks/` | Training, validation, test and smoke-test CNFs |
 | `results/` | Experiment outputs |
 | `CMakeLists.txt` | Build configuration |
