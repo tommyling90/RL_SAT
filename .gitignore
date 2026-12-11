@@ -17,3 +17,6 @@
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+# Python
+__pycache__/
+*.pyc

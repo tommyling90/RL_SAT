@@ -19,7 +19,6 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 **************************************************************************************************/
 
 #include <math.h>
-#include <vector>
 
 #include "minisat/mtl/Alg.h"
 #include "minisat/mtl/Sort.h"
@@ -870,8 +869,8 @@ lbool Solver::search(int nof_conflicts)
                 const RL::State state = RL::makeState(decisionLevel(), rl_last_lbd, rl_depth_threshold, rl_lbd_threshold);
 
                 if (rl_pending) {
-                    rl_agent->update(rl_previous_state, rl_previous_action, -1.0, state, false);
-                    rl_stats.total_reward -= 1.0;
+                    rl_agent->update(rl_previous_state, rl_previous_action, rl_pending_reward, state, false);
+                    rl_stats.total_reward += rl_pending_reward;
                 }
 
                 action = rl_agent->selectAction(state);
@@ -889,15 +888,18 @@ lbool Solver::search(int nof_conflicts)
                 ++rl_stats.last_uip;
 
             const int previousLBD = rl_last_lbd;
+            double reward = 0.0;
 
             if (rl_agent != nullptr || rl_trace != nullptr) {
                 rl_last_lbd = learnedLBD(learnt_clause);
+                reward = stepReward(decisionLevel(), backtrack_level, rl_last_lbd);
+                rl_pending_reward = reward;
             }
 
             if (rl_trace != nullptr) {
                 fprintf(
                     rl_trace,
-                    "%llu,%d,%d,%d,%d,%d,%d,%d\n",
+                    "%llu,%d,%d,%d,%d,%d,%d,%d,%.6g\n",
                     (unsigned long long)conflicts,
                     (int)RL::makeState(
                         decisionLevel(),
@@ -909,7 +911,8 @@ lbool Solver::search(int nof_conflicts)
                     previousLBD,
                     rl_last_lbd,
                     learnt_clause.size(),
-                    backtrack_level);
+                    backtrack_level,
+                    reward);
             }
 
             cancelUntil(backtrack_level);
@@ -1031,24 +1034,44 @@ static double luby(double y, int x){
     return pow(y, seq);
 }
 
-int Solver::learnedLBD(const vec<Lit>& clause) const {
-    std::vector<unsigned char> levels(decisionLevel() + 1, 0);
+int Solver::learnedLBD(const vec<Lit>& clause) {
+    if (rl_level_stamp.size() < decisionLevel() + 1)
+        rl_level_stamp.growTo(decisionLevel() + 1, 0);
+    const uint64_t stamp = ++rl_stamp_counter;
 
     int lbd = 0;
 
     for (int i = 0; i < clause.size(); ++i) {
         const int d = level(var(clause[i]));
-        if (!levels[d]) {
-            levels[d] = 1;
+        if (rl_level_stamp[d] != stamp) {
+            rl_level_stamp[d] = stamp;
             ++lbd;
         }
     }
     return lbd;
 }
 
+double Solver::stepReward(int conflictLevel, int backtrackLevel, int lbd) const {
+    switch (rl_reward_mode) {
+        case RL::RewardMode::LBD:
+            return -static_cast<double>(lbd);
+        case RL::RewardMode::Backjump:
+            return conflictLevel > 0
+                ? -1.0 + static_cast<double>(conflictLevel - backtrackLevel) / conflictLevel
+                : -1.0;
+        case RL::RewardMode::Conflict:
+        default:
+            return -1.0;
+    }
+}
+
 void Solver::finishRLEpisode(lbool status) {
     if (rl_agent != nullptr && rl_pending) {
-        const double reward = status == l_Undef ? rl_budget_penalty : 0.0;
+        // Conflict mode: the -1 is only paid when another conflict occurs, so the last
+        // choice gets 0 (solved). Local modes: the last choice keeps its own reward.
+        double reward = rl_reward_mode == RL::RewardMode::Conflict ? 0.0 : rl_pending_reward;
+        if (status == l_Undef)
+            reward += rl_budget_penalty;
 
         rl_agent->update(rl_previous_state, rl_previous_action, reward, rl_previous_state, true);
 
@@ -1065,6 +1088,7 @@ lbool Solver::solve_()
 {
     rl_pending = false;
     rl_last_lbd = 0;
+    rl_pending_reward = 0.0;
     rl_stats = EpisodeStats{};
 
     model.clear();

@@ -16,7 +16,13 @@ def main():
     p.add_argument('--epochs', type=int, default=10)
     p.add_argument('--budget', type=int, default=10000)
     p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--solver-seed', type=int, default=42)
+    p.add_argument('--solver-seed', type=int, default=None,
+                   help='MiniSat -rnd-seed (default: --seed); only matters if --rnd-freq > 0')
+    p.add_argument('--rnd-freq', type=float, default=0.0,
+                   help='MiniSat random decision frequency (0 = deterministic solver)')
+    p.add_argument('--alpha', type=float, default=0.0,
+                   help='constant learning rate; 0 = 1/(n+1) per state-action (original)')
+    p.add_argument('--reward', choices=['conflict', 'lbd', 'backjump'], default='conflict')
     p.add_argument('--depth', type=int, default=10)
     p.add_argument('--lbd', type=int, default=5)
     p.add_argument('--epsilon', type=float, default=0.1)
@@ -30,6 +36,12 @@ def main():
     table = a.table.resolve() if a.table else a.out.resolve() / 'qtable.txt'
     if a.epochs < 1 or a.budget < 1:
         p.error('epochs and budget must be positive')
+    if a.solver_seed is None:
+        a.solver_seed = a.seed
+    if a.solver_seed < 1:
+        p.error('MiniSat needs a solver seed >= 1')
+    if not 0 <= a.alpha <= 1 or not 0 <= a.rnd_freq <= 1:
+        p.error('alpha and rnd-freq must be in [0, 1]')
     if table.exists() and not a.resume:
         p.error('table exists; use --resume or choose a new table')
     if a.resume and not table.exists():
@@ -53,7 +65,8 @@ def main():
                        f'-rl-budget={a.budget}', f'-rl-seed={agent_seed}',
                        f'-rl-depth={a.depth}', f'-rl-lbd={a.lbd}',
                        f'-rl-epsilon={a.epsilon}', f'-rl-gamma={a.gamma}',
-                       f'-rl-penalty={a.penalty}']
+                       f'-rl-penalty={a.penalty}', f'-rl-alpha={a.alpha}',
+                       f'-rl-reward={a.reward}', f'-rnd-freq={a.rnd_freq}']
             if table.exists():
                 options.append(f'-rl-input={table}')
             row = run_episode(solver, instance, options, out, episode, epoch,

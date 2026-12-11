@@ -73,6 +73,13 @@ int main(int argc, char** argv)
         BoolOption rlTrain(
             "RL", "rl-train", "Enable exploration and updates.", false);
 
+        DoubleOption rlAlpha(
+            "RL", "rl-alpha", "Learning rate; 0 means 1/(n+1) per state-action.",
+            0.0, DoubleRange(0, true, 1, true));
+
+        StringOption rlReward(
+            "RL", "rl-reward", "Step reward: conflict, lbd or backjump.", "conflict");
+
         DoubleOption rlGamma(
             "RL", "rl-gamma", "Discount factor.",
             0.9, DoubleRange(0, true, 1, false));
@@ -113,6 +120,13 @@ int main(int argc, char** argv)
             "");
         parseOptions(argc, argv, true);
 
+        RL::RewardMode rewardMode = RL::RewardMode::Conflict;
+        if (!RL::parseRewardMode((const char*)rlReward, rewardMode)) {
+            fprintf(stderr, "ERROR: Unknown -rl-reward: %s (use conflict, lbd or backjump).\n",
+                    (const char*)rlReward);
+            return 1;
+        }
+
         std::unique_ptr<RL::QAgent> agent;
         if (rlEnabled) {
             if (!rlTrain && !((const char*)rlInput)[0]) {
@@ -126,6 +140,7 @@ int main(int argc, char** argv)
             }
 
             RL::AgentConfig config;
+            config.alpha = rlAlpha;
             config.gamma = rlGamma;
             config.epsilon = rlEpsilon;
             config.seed = rlSeed;
@@ -150,7 +165,7 @@ int main(int argc, char** argv)
         };
         Solver S;
 
-        S.setRLAgent(agent.get(), rlDepth, rlLBD, rlPenalty);
+        S.setRLAgent(agent.get(), rlDepth, rlLBD, rlPenalty, rewardMode);
         if (rlBudget > 0)
             S.setConfBudget(rlBudget);
 
@@ -168,7 +183,7 @@ int main(int argc, char** argv)
             fprintf(
                 trace.get(),
                 "conflict,state,action,depth,previous_lbd,"
-                "learnt_lbd,learnt_size,backtrack\n");
+                "learnt_lbd,learnt_size,backtrack,reward\n");
 
             S.setConflictTrace(trace.get());
         }

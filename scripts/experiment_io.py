@@ -5,6 +5,7 @@ import json
 import platform
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +16,8 @@ FIELDS = ['episode', 'epoch', 'mode', 'training_seed', 'agent_seed', 'solver_see
           'has_terminal_reward', 'first_uip', 'last_uip', 'solve_wall_seconds',
           'solve_cpu_seconds', 'process_wall_seconds', 'table', 'table_sha256',
           'trace', 'stdout', 'stderr']
+
+_CSV_LOCK = threading.Lock()  # run_episode may be called from several threads.
 
 
 def sha256(path):
@@ -94,7 +97,7 @@ def run_episode(solver, instance, options, out, episode, epoch, mode,
                table_sha256=sha256(table) if table else '',
                trace=str(trace_path) if trace else '', stdout=str(stdout), stderr=str(stderr),
                **summary)
-    with (out / 'episodes.csv').open('a', newline='') as f:
+    with _CSV_LOCK, (out / 'episodes.csv').open('a', newline='') as f:
         csv.DictWriter(f, fieldnames=FIELDS).writerow(row)
     return row
 

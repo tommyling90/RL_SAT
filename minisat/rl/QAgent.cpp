@@ -33,9 +33,10 @@ std::size_t index(Action action)
 QAgent::QAgent(const AgentConfig& config)
     : config_(config),
     rng_(config.seed) {
-    if (!(config.gamma >= 0.0 && config.gamma < 1.0) ||
+    if (!(config.alpha >= 0.0 && config.alpha <= 1.0) ||
+        !(config.gamma >= 0.0 && config.gamma < 1.0) ||
         !(config.epsilon >= 0.0 && config.epsilon <= 1.0)) {
-        throw std::invalid_argument("invalid gamma/epsilon!");
+        throw std::invalid_argument("invalid alpha/gamma/epsilon!");
     }
 }
 
@@ -82,7 +83,10 @@ void QAgent::update(State state, Action action, double reward, State nextState, 
     const auto a = index(action);
 
     const auto i = ++updates_[s][a];
-    const double alpha = 1.0 / (static_cast<double>(i) + 1.0);
+    // Constant alpha if given, otherwise the original decaying 1/(n+1).
+    const double alpha = config_.alpha > 0.0
+        ? config_.alpha
+        : 1.0 / (static_cast<double>(i) + 1.0);
 
     double target = reward;
 

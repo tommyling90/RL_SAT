@@ -7,6 +7,19 @@ SAT solving and Q-learning run in C++.
 Python scripts run batches of experiments and save results.
 Python 3 is required. The scripts use only Python's standard library.
 
+## Build
+
+Requires a C++ compiler, CMake and zlib
+(Ubuntu: `sudo apt install build-essential cmake zlib1g-dev`).
+
+```bash
+cmake -B cmake-build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build cmake-build-release -j
+```
+
+Use the Release build for experiments (the Debug build keeps assertions and
+is much slower). Rebuild after changing C++ files.
+
 ## Train
 
 Run from the repository root:
@@ -29,8 +42,23 @@ python3 scripts/train_rl.py \
 - `--trace` records individual cut choices.
 - Use a new `--out` directory for each experiment.
 
-Defaults: epsilon=0.1, gamma=0.9, depth threshold=10,
-LBD threshold=5, budget penalty=-10.
+Defaults: epsilon=0.1, gamma=0.9, alpha=0 (meaning 1/(n+1)), reward=conflict,
+depth threshold=10, LBD threshold=5, budget penalty=-10, rnd-freq=0.
+
+Learning options:
+- `--alpha A`: constant learning rate. `0` keeps the original 1/(n+1) step,
+  which becomes almost 0 after a few thousand updates (the table freezes).
+- `--reward conflict|lbd|backjump`: reward after each cut choice.
+  - `conflict`: -1 per new conflict, 0 when solved (original). It is the same
+    for both actions, so it gives the agent little to distinguish them.
+  - `lbd`: -LBD of the clause learnt with the chosen cut (immediate signal).
+  - `backjump`: -1 + (level - backtrack level) / level, in [-1, 0).
+  The budget penalty is added to the last reward when the budget is exhausted.
+- `--depth`, `--lbd`: state thresholds. Choose them near the medians of the
+  traces (`scripts/analyze.py --traces`); evaluation must use the same values.
+- `--rnd-freq F`: MiniSat random decisions. With the default 0, MiniSat is
+  deterministic and `--solver-seed` has no effect: seeds then only change the
+  agent's exploration and the instance order.
 
 ## Evaluate
 
@@ -47,6 +75,57 @@ python3 scripts/run_experiments.py \
 
 Evaluation does not update the Q-table.
 For tuning, use `benchmarks/val` instead of the final test set.
+
+- Several tables can be evaluated in one run (`rl_001`, `rl_002`, ... in the
+  order given), e.g. the 5 seeds or all epoch checkpoints:
+  `--tables results/train_seed*/qtable.txt`.
+- Without `--tables`, only the two baselines run (useful to check how hard a
+  new benchmark is).
+- `--depth`/`--lbd` must match the training run (checked automatically).
+- `--jobs N` runs N solvers in parallel; keep `--jobs 1` when comparing times.
+
+## Hyperparameter sweep (server)
+
+`scripts/sweep.py` trains every configuration x seed, evaluates every epoch
+checkpoint on the validation set and ranks (configuration, epoch) by mean PAR-2
+conflicts over seeds in `OUT/val_ranking.csv`. Runs in parallel (`--jobs`) and
+can be relaunched after an interruption (finished runs are skipped).
+
+```bash
+python3 scripts/sweep.py \
+  --solver cmake-build-release/minisat_core \
+  --train benchmarks/train --val benchmarks/val --out results/sweep \
+  --rewards conflict lbd backjump --alphas 0 0.01 0.1 \
+  --gammas 0.5 0.9 0.99 --epsilons 0.05 0.1 \
+  --depths 6 --lbds 4 --seeds 1 2 3 --epochs 10 --jobs 16
+```
+
+Use `--dry-run` to print the commands first. Then train the chosen
+configuration with 5 new seeds and evaluate the 5 final tables on
+`benchmarks/test` in one `run_experiments.py` call.
+
+## Analysis
+
+```bash
+python3 scripts/analyze.py \
+  --train results/final_seed*/ --test results/test_final \
+  --traces results/train_seed42/traces --out results/analysis
+```
+
+Prints learning curves (mean over seeds), final Q-values with the gap between
+actions, test metrics (mean +- std over the RL tables) and depth/LBD quantiles.
+Writes CSVs (and PNG plots if matplotlib is installed) to `--out`.
+
+## Harder instances
+
+The default instances are solved in ~200 conflicts, so every policy solves
+100 % and times are noise. Generate harder ones in a new directory, e.g.:
+
+```bash
+python3 scripts/generate_cnf.py --out benchmarks_hard --variables 150 175 200
+```
+
+then check their difficulty with a baselines-only `run_experiments.py` run.
 
 For timing comparisons, build Release and use
 `cmake-build-release/minisat_core`. Leave `--trace` disabled.
@@ -74,7 +153,12 @@ Additional evaluation output:
 
 | File | Contents |
 |---|---|
-| `summary.csv` | Solved ratio, timing and conflict ratio against First-UIP |
+| `summary.csv` | Per policy: solved ratio, timing, PAR-2 conflicts, conflict ratios against First-UIP, wins/losses, Wilcoxon p-value, Last-UIP fraction |
+
+`par2_conflicts`: mean conflicts with unsolved instances counted as 2 x budget.
+Conflict ratios are First-UIP conflicts / policy conflicts (> 1 is better),
+over instances solved by both. `wilcoxon_p`: two-sided signed-rank test of the
+per-instance PAR-2 difference against First-UIP.
 
 Start with `episodes.csv` for training and `summary.csv` for evaluation.
 
@@ -83,7 +167,8 @@ Status values:
 - `UNSAT`: unsatisfiable; this is a normal result.
 - `INDETERMINATE`: unfinished, such as reaching the budget.
 
-Trace actions: `0 = First-UIP`, `1 = Last-UIP`.
+Trace actions: `0 = First-UIP`, `1 = Last-UIP`. The trace `state` uses the
+LBD of the previous learnt clause (`previous_lbd`), not the current one.
 
 ## Project structure
 
@@ -99,6 +184,8 @@ Trace actions: `0 = First-UIP`, `1 = Last-UIP`.
 | `scripts/train_rl.py` | Training runner |
 | `scripts/run_experiments.py` | Baseline and frozen-policy evaluation |
 | `scripts/experiment_io.py` | Shared experiment logging |
+| `scripts/sweep.py` | Hyperparameter sweep on the validation set |
+| `scripts/analyze.py` | Learning curves, Q-table and test summaries |
 | `scripts/generate_cnf.py` | Random 3-SAT dataset generator |
 | `benchmarks/` | Training, validation, test and smoke-test CNFs |
 | `results/` | Experiment outputs |

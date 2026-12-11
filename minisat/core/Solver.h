@@ -43,11 +43,13 @@ public:
     Solver();
     virtual ~Solver();
 
-    void setRLAgent(RL::QAgent* agent, int depthThreshold = 10, int lbdThreshold = 5, double budgetPenalty = -10.0) {
+    void setRLAgent(RL::QAgent* agent, int depthThreshold = 10, int lbdThreshold = 5, double budgetPenalty = -10.0,
+                    RL::RewardMode rewardMode = RL::RewardMode::Conflict) {
         rl_agent = agent;
         rl_depth_threshold = depthThreshold;
         rl_lbd_threshold = lbdThreshold;
         rl_budget_penalty = budgetPenalty;
+        rl_reward_mode = rewardMode;
     }
 
     // Problem specification:
@@ -335,14 +337,21 @@ protected:
     int rl_depth_threshold = 10;
     int rl_lbd_threshold = 5;
     double rl_budget_penalty = -10.0;
+    RL::RewardMode rl_reward_mode = RL::RewardMode::Conflict;
 
     bool rl_pending = false;
     RL::State rl_previous_state = RL::State::ShallowLowLBD;
     RL::Action rl_previous_action = RL::Action::FirstUIP;
 
     int rl_last_lbd = 0;
+    double rl_pending_reward = 0.0;   // reward of the last cut choice, given at the next update
 
-    int learnedLBD(const vec<Lit>& clause) const;
+    // Level stamps for LBD computation (avoids one allocation per conflict).
+    vec<uint64_t> rl_level_stamp;
+    uint64_t rl_stamp_counter = 0;
+
+    int learnedLBD(const vec<Lit>& clause);
+    double stepReward(int conflictLevel, int backtrackLevel, int lbd) const;
     void finishRLEpisode(lbool status);
 };
 
