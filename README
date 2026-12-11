@@ -284,6 +284,45 @@ python3 scripts/all_policies.py --actions 3 --out results/all_policies_val -- \
   --budget 30000 --depth 10 --lbd 7 --jobs 12
 ```
 
+## State thresholds grid
+
+The state uses two thresholds: depth (decision level at the conflict) and LBD
+of the previous learnt clause. Quartiles of a random-policy trace
+(`scripts/analyze.py --traces`, 30 val instances):
+
+| set | depth Q25 / Q50 / Q75 | LBD Q25 / Q50 / Q75 |
+|---|---|---|
+| `benchmarks_hard` | 7 / 9 / 11 | 5 / 6 / 8 |
+| `benchmarks_flat` | 56 / 62 / 70 | 11 / 19 / 31 |
+
+`scripts/threshold_grid.py` measures, for every threshold pair, the best
+deterministic policy on val (the best any frozen Q-table can do with that
+state), then evaluates it on test against First-UIP and all-UIP:
+
+```bash
+python3 scripts/threshold_grid.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_hard --out results/grid_hard --budget 30000 \
+  --depths 7 9 11 --lbds 5 6 8 --jobs 16
+python3 scripts/threshold_grid.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_flat --out results/grid_flat --budget 30000 \
+  --depths 56 62 70 --lbds 11 19 31 --extra-test benchmarks_satlib/flat200-479 --jobs 16
+```
+
+Output: `OUT/report.md` and `OUT/grid.csv`. Rough cost on 16 cores: ~30 min
+(hard), ~1 h (flat).
+
+To also train the RL agent over the grid, `study.py` accepts several values
+for `--depth` and `--lbd`: they are swept with the other hyperparameters and
+the thresholds of the best configuration on val are used afterwards. Keep the
+other lists short, since the sweep cost is multiplied by the number of pairs:
+
+```bash
+python3 scripts/study.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_hard --out results/study_hard_thr --budget 30000 \
+  --depth 7 9 11 --lbd 5 6 8 --rewards lbd --alphas 0.1 --gammas 0.9 \
+  --skip-policies --jobs 16
+```
+
 ## Analysis
 
 ```bash
@@ -368,6 +407,7 @@ LBD of the previous learnt clause (`previous_lbd`), not the current one.
 | `scripts/generate_cnf.py` | Random 3-SAT dataset generator |
 | `scripts/generate_flat_gcp.py` | Flat graph colouring dataset generator |
 | `scripts/study.py` | Full study pipeline on one benchmark |
+| `scripts/threshold_grid.py` | Best static policy for each (depth, LBD) threshold pair |
 | `benchmarks/` | Training, validation, test and smoke-test CNFs (easy) |
 | `benchmarks_hard/` | Harder train/val/test CNFs (n = 150-200, budget 30000) |
 | `benchmarks_flat/` | Flat graph colouring train/val/test (300-402 vertices) |

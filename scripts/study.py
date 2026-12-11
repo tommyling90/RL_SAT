@@ -67,8 +67,10 @@ def main():
     p.add_argument('--bench', required=True, type=Path, help='directory with train/val/test')
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--budget', type=int, required=True)
-    p.add_argument('--depth', type=int, required=True)
-    p.add_argument('--lbd', type=int, required=True)
+    p.add_argument('--depth', type=int, nargs='+', required=True,
+                   help='depth threshold(s); several values are swept and chosen on val')
+    p.add_argument('--lbd', type=int, nargs='+', required=True,
+                   help='LBD threshold(s); several values are swept and chosen on val')
     p.add_argument('--extra-test', type=Path, nargs='*', default=[],
                    help='other CNF directories to test the final tables on')
     p.add_argument('--rewards', nargs='+', default=['conflict', 'lbd', 'backjump'])
@@ -94,7 +96,7 @@ def main():
     run([sys.executable, SCRIPTS / 'sweep.py', *common, '--train', bench / 'train',
          '--val', bench / 'val', '--out', out / 'sweep', '--rewards', *a.rewards,
          '--alphas', *a.alphas, '--gammas', *a.gammas, '--epsilons', *a.epsilons,
-         '--actions', *a.actions, '--depths', a.depth, '--lbds', a.lbd,
+         '--actions', *a.actions, '--depths', *a.depth, '--lbds', *a.lbd,
          '--penalties', a.penalty, '--seeds', *a.sweep_seeds, '--epochs', a.epochs,
          '--jobs', a.jobs], out / 'logs' / 'sweep.log')
 
@@ -103,10 +105,13 @@ def main():
     best = dict(config=best['config'], reward=best['reward'], alpha=float(best['alpha']),
                 gamma=float(best['gamma']), epsilon=float(best['epsilon']),
                 actions=int(best['actions']), epoch=int(best['epoch']),
+                depth=int(best['depth']), lbd=int(best['lbd']),
                 val_par2=float(best['mean_par2_conflicts']),
                 val_first_uip_par2=float(best['first_uip_par2_conflicts']))
     (out / 'best.json').write_text(json.dumps(best, indent=2))
     print(f'best on val: {best}', flush=True)
+    # every later step uses the thresholds of the selected configuration
+    a.depth, a.lbd = best['depth'], best['lbd']
 
     # 3. retrain the best configuration with new seeds, for the selected number of epochs
     def train(seed):
