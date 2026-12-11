@@ -46,6 +46,7 @@ static DoubleOption  opt_restart_inc       (_cat, "rinc",        "Restart interv
 static DoubleOption  opt_garbage_frac      (_cat, "gc-frac",     "The fraction of wasted memory allowed before a garbage collection is triggered",  0.20, DoubleRange(0, false, HUGE_VAL, false));
 static IntOption     opt_min_learnts_lim   (_cat, "min-learnts", "Minimum learnt clause limit",  0, IntRange(0, INT32_MAX));
 static BoolOption    opt_last_uip          (_cat, "last-uip",    "Use Last-UIP conflict analysis for every conflict (standalone evaluation)", false);
+static BoolOption    opt_all_uip           (_cat, "all-uip",     "Use all-UIP reduction for every conflict (standalone evaluation)", false);
 
 
 //=================================================================================================
@@ -69,6 +70,7 @@ Solver::Solver() :
   , garbage_frac     (opt_garbage_frac)
   , min_learnts_lim  (opt_min_learnts_lim)
   , last_uip         (opt_last_uip)
+  , all_uip          (opt_all_uip)
   , restart_first    (opt_restart_first)
   , restart_inc      (opt_restart_inc)
 
@@ -284,6 +286,9 @@ void Solver::analyze(CRef confl, vec<Lit>& out_learnt, int& out_btlevel, RL::Act
             return;
         case RL::Action::LastUIP:
             analyzeLastUIP(confl, out_learnt, out_btlevel);
+            return;
+        case RL::Action::AllUIP:
+            analyzeAllUIP(confl, out_learnt, out_btlevel);
             return;
         default:
             assert(false && "Invalid RL cut action");
@@ -527,6 +532,153 @@ void Solver::analyzeLastUIP(CRef confl, vec<Lit>& out_learnt, int& out_btlevel)
                 assert(level(var(out_learnt[k])) <= out_btlevel);
         }
     }
+#endif
+}
+
+
+/*_________________________________________________________________________________________________
+|
+|  analyzeAllUIP : (confl : CRef) (out_learnt : vec<Lit>&) (out_btlevel : int&)  ->  [void]
+|
+|  Description:
+|    all-UIP clause reduction (after Feng & Bacchus, "Clause Size Reduction with all-UIP
+|    Learning", SAT 2020). Start from the (minimized) 1UIP clause. For each decision level L
+|    below the conflict level, from the highest to the lowest, resolve the clause literals of
+|    level L with their reasons until a single literal of level L remains: the UIP of level L.
+|    The level-L literals are replaced by that UIP plus the lower-level literals met on the way.
+|    The replacement is kept only if every lower-level literal is on a level already in the
+|    clause (so the LBD does not increase) and the clause gets shorter.
+|
+|  The result is a valid asserting clause: same asserting literal, same set of levels, hence
+|  the same backtrack level as the 1UIP clause.
+|________________________________________________________________________________________________@*/
+void Solver::analyzeAllUIP(CRef confl, vec<Lit>& out_learnt, int& out_btlevel)
+{
+    analyzeFirstUIP(confl, out_learnt, out_btlevel);
+    if (out_learnt.size() <= 2)
+        return;     // at most one literal below the conflict level: nothing to reduce
+
+    const int dl = decisionLevel();
+    if (alluip_level_count.size() < dl + 1)
+        alluip_level_count.growTo(dl + 1, 0);
+
+    // seen[v]: 1 = in the clause, 2 = level-L literal met while resolving,
+    //          3 = lower-level literal that the replacement would add.
+    alluip_levels.clear();
+    for (int i = 0; i < out_learnt.size(); i++){
+        const Var v  = var(out_learnt[i]);
+        const int lv = level(v);
+        seen[v] = 1;
+        if (alluip_level_count[lv]++ == 0)
+            alluip_levels.push(lv);
+    }
+    sort(alluip_levels);
+
+    const int original_size = out_learnt.size();
+
+    // Highest levels first: literals added on lower levels can be reduced afterwards.
+    for (int li = alluip_levels.size() - 1; li >= 0; li--){
+        const int L = alluip_levels[li];
+        if (L >= dl || alluip_level_count[L] < 2)
+            continue;
+
+        int  pathC = alluip_level_count[L];    // level-L literals still to resolve
+        int  index = trail_lim[L] - 1;          // last literal assigned at level L
+        bool ok    = true;
+        Lit  uip   = lit_Undef;
+        alluip_new.clear();
+        alluip_toclear.clear();
+
+        for (;;){
+            while (!seen[var(trail[index])]) index--;
+            const Lit p = trail[index--];
+            assert(level(var(p)) == L);
+            if (pathC == 1){ uip = p; break; }
+
+            assert(reason(var(p)) != CRef_Undef);  // the decision of L is always a UIP
+            pathC--;
+            Clause& c = ca[reason(var(p))];
+            for (int j = 1; j < c.size(); j++){
+                const Lit q  = c[j];
+                const Var v  = var(q);
+                const int lv = level(v);
+                if (lv == 0 || seen[v])
+                    continue;
+                if (lv == L){
+                    seen[v] = 2; alluip_toclear.push(v); pathC++;
+                }else if (alluip_level_count[lv] == 0){
+                    ok = false; break;                // would add a new level
+                }else{
+                    seen[v] = 3; alluip_toclear.push(v); alluip_new.push(q);
+                }
+            }
+            if (!ok) break;
+        }
+
+        if (!ok || alluip_new.size() + 1 >= alluip_level_count[L]){
+            for (int k = 0; k < alluip_toclear.size(); k++)
+                seen[alluip_toclear[k]] = 0;          // rollback
+            continue;
+        }
+
+        // Accept: drop the level-L literals except the UIP, add the UIP and the new literals.
+        int i, j;
+        for (i = j = 0; i < out_learnt.size(); i++){
+            const Var v = var(out_learnt[i]);
+            if (level(v) == L && v != var(uip))
+                seen[v] = 0;
+            else
+                out_learnt[j++] = out_learnt[i];
+        }
+        out_learnt.shrink(i - j);
+        if (seen[var(uip)] != 1){
+            out_learnt.push(~uip);
+            seen[var(uip)] = 1;
+        }
+        for (int k = 0; k < alluip_toclear.size(); k++)
+            if (seen[alluip_toclear[k]] == 2)
+                seen[alluip_toclear[k]] = 0;
+        for (int k = 0; k < alluip_new.size(); k++){
+            seen[var(alluip_new[k])] = 1;
+            alluip_level_count[level(var(alluip_new[k]))]++;
+            out_learnt.push(alluip_new[k]);
+        }
+        alluip_level_count[L] = 1;
+    }
+
+    for (int i = 0; i < out_learnt.size(); i++)
+        seen[var(out_learnt[i])] = 0;
+    for (int i = 0; i < alluip_levels.size(); i++)
+        alluip_level_count[alluip_levels[i]] = 0;
+
+    rl_stats.all_uip_removed += original_size - out_learnt.size();
+    tot_literals -= original_size - out_learnt.size();
+
+    // Backtrack level (same levels as before, but the literal at index 1 may have changed):
+    int max_i = 1;
+    for (int i = 2; i < out_learnt.size(); i++)
+        if (level(var(out_learnt[i])) > level(var(out_learnt[max_i])))
+            max_i = i;
+    const Lit p       = out_learnt[max_i];
+    out_learnt[max_i] = out_learnt[1];
+    out_learnt[1]     = p;
+    out_btlevel       = level(var(p));
+
+#ifndef NDEBUG
+    // Debug only: check the learnt clause
+    assert(level(var(out_learnt[0])) == dl);
+    for (int k = 0; k < out_learnt.size(); k++){
+        const Var v = var(out_learnt[k]);
+        assert(value(out_learnt[k]) == l_False);
+        assert(k == 0 || level(v) < dl);
+        assert(level(v) > 0);
+        assert(!seen[v]);       // no repeated variable
+        seen[v] = 1;
+    }
+    for (int k = 0; k < out_learnt.size(); k++)
+        seen[var(out_learnt[k])] = 0;
+    for (int k = 2; k < out_learnt.size(); k++)
+        assert(level(var(out_learnt[k])) <= out_btlevel);
 #endif
 }
 
@@ -863,7 +1015,9 @@ lbool Solver::search(int nof_conflicts)
 
             learnt_clause.clear();
 
-            RL::Action action = last_uip ? RL::Action::LastUIP : RL::Action::FirstUIP;
+            RL::Action action = all_uip  ? RL::Action::AllUIP
+                              : last_uip ? RL::Action::LastUIP
+                                         : RL::Action::FirstUIP;
 
             if (rl_agent != nullptr) {
                 const RL::State state = RL::makeState(decisionLevel(), rl_last_lbd, rl_depth_threshold, rl_lbd_threshold);
@@ -884,8 +1038,10 @@ lbool Solver::search(int nof_conflicts)
 
             if (action == RL::Action::FirstUIP)
                 ++rl_stats.first_uip;
-            else
+            else if (action == RL::Action::LastUIP)
                 ++rl_stats.last_uip;
+            else
+                ++rl_stats.all_uip;
 
             const int previousLBD = rl_last_lbd;
             double reward = 0.0;

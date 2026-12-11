@@ -1,0 +1,11 @@
+{
+  "config": "lbd_a0.1_g0.9_e0.1_d10_l7_p-10_A3",
+  "reward": "lbd",
+  "alpha": 0.1,
+  "gamma": 0.9,
+  "epsilon": 0.1,
+  "actions": 3,
+  "epoch": 8,
+  "val_par2": 12626.827777777778,
+  "val_first_uip_par2": 13697.711111111112
+}

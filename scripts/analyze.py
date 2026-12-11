@@ -13,6 +13,11 @@ import statistics
 from pathlib import Path
 
 STATE_NAMES = ['shallow/lowLBD', 'shallow/highLBD', 'deep/lowLBD', 'deep/highLBD']
+ACTION_NAMES = ['First', 'Last', 'All']
+
+
+def count(r, key):
+    return int(r.get(key) or 0)  # older episodes.csv files have no all_uip columns
 
 
 def read_csv(path):
@@ -37,10 +42,11 @@ def write_csv(path, rows):
 
 
 def read_qtable(path):
-    lines = Path(path).read_text().split('\n')[1:]
-    values = [line.split() for line in lines if line.strip()]
-    return [[(float(values[2 * s + a][0]), int(values[2 * s + a][1])) for a in range(2)]
-            for s in range(4)]
+    lines = Path(path).read_text().split('\n')
+    actions = int(lines[0].split()[2])
+    values = [line.split() for line in lines[1:] if line.strip()]
+    return [[(float(values[actions * s + a][0]), int(values[actions * s + a][1]))
+             for a in range(actions)] for s in range(4)]
 
 
 def analyze_train(dirs, out):
@@ -50,36 +56,45 @@ def analyze_train(dirs, out):
     for d in dirs:
         for r in read_csv(Path(d) / 'episodes.csv'):
             by_epoch.setdefault(int(r['epoch']), {}).setdefault(d, []).append(r)
-    print('| epoch | mean conflicts | mean reward | Last-UIP fraction | unsolved |')
-    print('|---|---|---|---|---|')
+    print('| epoch | mean conflicts | mean reward | Last-UIP fraction | all-UIP fraction | unsolved |')
+    print('|---|---|---|---|---|---|')
     for epoch, runs in sorted(by_epoch.items()):
         # Average inside each run first, then across runs (seeds).
         conflicts = [statistics.mean(int(r['conflicts']) for r in rows) for rows in runs.values()]
         rewards = [statistics.mean(float(r['total_reward']) for r in rows) for rows in runs.values()]
-        last = [sum(int(r['last_uip']) for r in rows) /
-                max(1, sum(int(r['first_uip']) + int(r['last_uip']) for r in rows))
-                for rows in runs.values()]
+        cuts = [max(1, sum(count(r, 'first_uip') + count(r, 'last_uip') + count(r, 'all_uip')
+                           for r in rows)) for rows in runs.values()]
+        last = [sum(count(r, 'last_uip') for r in rows) / n for rows, n in zip(runs.values(), cuts)]
+        allu = [sum(count(r, 'all_uip') for r in rows) / n for rows, n in zip(runs.values(), cuts)]
         unsolved = [sum(r['status'] == 'INDETERMINATE' for r in rows) for rows in runs.values()]
         row = dict(epoch=epoch, runs=len(runs),
                    mean_conflicts=statistics.mean(conflicts), std_conflicts=mean_std(conflicts)[1],
                    mean_reward=statistics.mean(rewards), last_uip_fraction=statistics.mean(last),
+                   all_uip_fraction=statistics.mean(allu),
                    unsolved=statistics.mean(unsolved))
         curve.append(row)
         print(f'| {epoch} | {row["mean_conflicts"]:.1f} (+-{row["std_conflicts"]:.1f}) | '
-              f'{row["mean_reward"]:.1f} | {row["last_uip_fraction"]:.3f} | {row["unsolved"]:.1f} |')
+              f'{row["mean_reward"]:.1f} | {row["last_uip_fraction"]:.3f} | '
+              f'{row["all_uip_fraction"]:.3f} | {row["unsolved"]:.1f} |')
 
-    print('\nFinal Q-tables (greedy action, gap = Q(Last) - Q(First), visits = updates):\n')
-    print('| run | state | Q(First) | Q(Last) | gap | greedy | visits First/Last |')
-    print('|---|---|---|---|---|---|---|')
+    print('\nFinal Q-tables (gap = best Q - second best Q, visits = updates per action):\n')
+    print('| run | state | Q values | gap | greedy | visits |')
+    print('|---|---|---|---|---|---|')
     qrows = []
     for d in dirs:
         table = read_qtable(Path(d) / 'qtable.txt')
-        for s, ((q0, n0), (q1, n1)) in enumerate(table):
-            greedy = 'First' if q0 >= q1 else 'Last'  # ties -> First-UIP, like the frozen agent
-            qrows.append(dict(run=d, state=STATE_NAMES[s], q_first=q0, q_last=q1,
-                              gap=q1 - q0, greedy=greedy, visits_first=n0, visits_last=n1))
-            print(f'| {Path(d).name} | {STATE_NAMES[s]} | {q0:.4f} | {q1:.4f} | '
-                  f'{q1 - q0:+.2e} | {greedy} | {n0}/{n1} |')
+        for s, row in enumerate(table):
+            qs = [q for q, _ in row]
+            best = max(range(len(qs)), key=lambda a: (qs[a], -a))  # ties -> lowest action
+            ordered = sorted(qs, reverse=True)
+            gap = ordered[0] - ordered[1]
+            names = ACTION_NAMES[:len(qs)]
+            qrows.append(dict(run=d, state=STATE_NAMES[s], greedy=names[best], gap=gap,
+                              **{f'q_{n.lower()}': q for n, q in zip(names, qs)},
+                              **{f'visits_{n.lower()}': v for n, (_, v) in zip(names, row)}))
+            print(f'| {Path(d).name} | {STATE_NAMES[s]} | '
+                  + ' / '.join(f'{n} {q:.4f}' for n, q in zip(names, qs))
+                  + f' | {gap:.2e} | {names[best]} | ' + '/'.join(str(v) for _, v in row) + ' |')
     print('\nA gap that is tiny compared with |Q| means the agent did not separate the '
           'actions; check that greedy actions agree across seeds.\n')
     if out:
@@ -93,9 +108,9 @@ def analyze_test(directory, out):
     rows = read_csv(Path(directory) / 'summary.csv')
     metrics = ['solved_ratio', 'par2_conflicts', 'mean_solved_conflicts', 'median_conflict_ratio',
                'geomean_conflict_ratio', 'mean_solve_cpu_seconds', 'wins', 'losses',
-               'wilcoxon_p', 'last_uip_fraction']
+               'wilcoxon_p', 'last_uip_fraction', 'all_uip_fraction']
     metrics = [m for m in metrics if m in rows[0]]
-    groups = {'first_uip': [], 'last_uip': [], 'rl (all tables)': []}
+    groups = {'first_uip': [], 'last_uip': [], 'all_uip': [], 'rl (all tables)': []}
     for r in rows:
         groups['rl (all tables)' if r['mode'].startswith('rl_') else r['mode']].append(r)
     table = []

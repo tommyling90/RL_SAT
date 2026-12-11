@@ -25,8 +25,9 @@ def fmt(x):
 
 
 def config_name(c):
-    return (f'{c["reward"]}_a{fmt(c["alpha"])}_g{fmt(c["gamma"])}_e{fmt(c["epsilon"])}'
+    name = (f'{c["reward"]}_a{fmt(c["alpha"])}_g{fmt(c["gamma"])}_e{fmt(c["epsilon"])}'
             f'_d{c["depth"]}_l{c["lbd"]}_p{fmt(c["penalty"])}')
+    return name + ('_A3' if c['actions'] == 3 else '')  # 2-action names unchanged
 
 
 def run_logged(command, log, dry_run):
@@ -59,6 +60,8 @@ def main():
     p.add_argument('--depths', type=int, nargs='+', default=[10])
     p.add_argument('--lbds', type=int, nargs='+', default=[5])
     p.add_argument('--penalties', type=float, nargs='+', default=[-10.0])
+    p.add_argument('--actions', type=int, nargs='+', default=[2], choices=[2, 3],
+                   help='2 = First/Last-UIP, 3 = First/Last/all-UIP')
     p.add_argument('--jobs', type=int, default=4, help='parallel (configuration, seed) runs')
     p.add_argument('--eval-jobs', type=int, default=1, help='parallel solver runs per evaluation')
     p.add_argument('--dry-run', action='store_true', help='print the commands only')
@@ -66,9 +69,9 @@ def main():
 
     out = a.out.resolve()
     solver = a.solver.resolve()
-    keys = ['reward', 'alpha', 'gamma', 'epsilon', 'depth', 'lbd', 'penalty']
+    keys = ['reward', 'alpha', 'gamma', 'epsilon', 'depth', 'lbd', 'penalty', 'actions']
     grid = [dict(zip(keys, values)) for values in itertools.product(
-        a.rewards, a.alphas, a.gammas, a.epsilons, a.depths, a.lbds, a.penalties)]
+        a.rewards, a.alphas, a.gammas, a.epsilons, a.depths, a.lbds, a.penalties, a.actions)]
     runs = [(c, seed) for c in grid for seed in a.seeds]
     print(f'{len(grid)} configurations x {len(a.seeds)} seeds = {len(runs)} runs', flush=True)
 
@@ -87,7 +90,7 @@ def main():
                         '--rnd-freq', a.rnd_freq, '--alpha', c['alpha'],
                         '--gamma', c['gamma'], '--epsilon', c['epsilon'],
                         '--reward', c['reward'], '--depth', c['depth'], '--lbd', c['lbd'],
-                        '--penalty', c['penalty']],
+                        '--penalty', c['penalty'], '--actions', c['actions']],
                        out / 'logs' / f'{name}_seed{seed}_train.log', a.dry_run)
         if not (val_dir / 'summary.csv').exists():
             if val_dir.exists() and not a.dry_run:
@@ -133,7 +136,9 @@ def main():
                 mean_geomean_conflict_ratio=statistics.mean(geo) if geo else '',
                 mean_solved_ratio=statistics.mean(float(r['solved_ratio']) for r in rows),
                 mean_last_uip_fraction=statistics.mean(
-                    [float(r['last_uip_fraction']) for r in rows if r['last_uip_fraction']] or [0.0])))
+                    [float(r['last_uip_fraction']) for r in rows if r['last_uip_fraction']] or [0.0]),
+                mean_all_uip_fraction=statistics.mean(
+                    [float(r.get('all_uip_fraction') or 0) for r in rows] or [0.0])))
     ranking.sort(key=lambda r: r['mean_par2_conflicts'])
     with (out / 'val_ranking.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(ranking[0]))
@@ -143,7 +148,8 @@ def main():
     for r in ranking[:10]:
         print(f'  {r["config"]} epoch={r["epoch"]}: par2={r["mean_par2_conflicts"]:.1f} '
               f'(+-{r["std_par2_conflicts"]:.1f}, first_uip={r["first_uip_par2_conflicts"]:.1f}) '
-              f'last_uip_frac={r["mean_last_uip_fraction"]:.2f}')
+              f'last_uip_frac={r["mean_last_uip_fraction"]:.2f} '
+              f'all_uip_frac={r["mean_all_uip_fraction"]:.2f}')
     print(f'Ranking: {out / "val_ranking.csv"}')
 
 

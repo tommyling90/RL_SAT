@@ -1,7 +1,15 @@
 # RL_SAT
 
-MiniSAT with Q-learning to select between First-UIP and Last-UIP
-during conflict analysis.
+MiniSAT with Q-learning to select the cut used in conflict analysis:
+First-UIP, Last-UIP and (optionally) all-UIP reduction.
+
+- First-UIP: MiniSat's standard learnt clause.
+- Last-UIP: resolve up to the decision of the conflict level.
+- all-UIP: First-UIP clause, then, level by level (highest first), the
+  literals of a lower level are replaced by that level's UIP when this
+  shortens the clause without adding a new level, so LBD never increases
+  (after Feng & Bacchus, "Clause Size Reduction with all-UIP Learning",
+  SAT 2020). Standalone: `-all-uip`.
 
 SAT solving and Q-learning run in C++.
 Python scripts run batches of experiments and save results.
@@ -16,6 +24,9 @@ Requires a C++ compiler, CMake and zlib
 cmake -B cmake-build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build cmake-build-release -j
 ```
+
+With CMake >= 4, add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` to the first
+command (MiniSat's CMakeLists.txt declares an old minimum version).
 
 Use the Release build for experiments (the Debug build keeps assertions and
 is much slower). Rebuild after changing C++ files.
@@ -56,13 +67,17 @@ Learning options:
   The budget penalty is added to the last reward when the budget is exhausted.
 - `--depth`, `--lbd`: state thresholds. Choose them near the medians of the
   traces (`scripts/analyze.py --traces`); evaluation must use the same values.
+- `--actions 2|3`: 2 = First/Last-UIP (default, original setting),
+  3 = First/Last/all-UIP. The Q-table stores its number of actions; a
+  frozen table is evaluated with its own action set, and resuming training
+  requires the same `--actions`.
 - `--rnd-freq F`: MiniSat random decisions. With the default 0, MiniSat is
   deterministic and `--solver-seed` has no effect: seeds then only change the
   agent's exploration and the instance order.
 
 ## Evaluate
 
-Compare First-UIP, Last-UIP and the frozen RL policy:
+Compare First-UIP, Last-UIP, all-UIP and the frozen RL policies:
 
 ```bash
 python3 scripts/run_experiments.py \
@@ -100,9 +115,103 @@ python3 scripts/sweep.py \
   --depths 6 --lbds 4 --seeds 1 2 3 --epochs 10 --jobs 16
 ```
 
+Recommended sweep on `benchmarks_hard` (24 configurations x 3 seeds; about
+30-40 min on 12 cores, so a server is optional):
+
+```bash
+python3 scripts/sweep.py \
+  --solver cmake-build-release/minisat_core \
+  --train benchmarks_hard/train --val benchmarks_hard/val --out results/sweep_hard \
+  --rewards conflict lbd backjump --alphas 0.01 0.1 --gammas 0.9 0.99 \
+  --epsilons 0.05 0.1 --depths 10 --lbds 7 --budget 30000 --rnd-freq 0.01 \
+  --seeds 1 2 3 --epochs 10 --jobs 12
+```
+
+`--rnd-freq 0.01` makes each seed a different solver run, so validation
+scores average over solver noise (First-UIP's PAR-2 on val varies by about
++-3 % between solver seeds alone). Differences smaller than that are not
+meaningful. `--alphas 0` (original decaying step) is left out: in a pilot it
+gave the most unstable policies.
+
 Use `--dry-run` to print the commands first. Then train the chosen
 configuration with 5 new seeds and evaluate the 5 final tables on
 `benchmarks/test` in one `run_experiments.py` call.
+
+## Structured instances (`benchmarks_flat`, `benchmarks_satlib`)
+
+Most SATLIB families are now solved by MiniSat in a few hundred conflicts.
+The flat graph colouring family is the most useful one, so
+`scripts/generate_flat_gcp.py` generates larger instances of the same kind
+(same CNF encoding as SATLIB's flat200-479; hidden 3-colouring, all SAT):
+
+```bash
+python3 scripts/generate_flat_gcp.py --out benchmarks_flat --vertices 300 351 402 --seed 2026
+```
+
+Use `--budget 30000 --depth 73 --lbd 22` (medians of a random-policy trace;
+these graphs give much deeper searches than random 3-SAT).
+`benchmarks_satlib/flat200-479` holds the original SATLIB instances (see
+`benchmarks_satlib/SOURCE.txt`), used only as an external test set.
+
+Baselines, mean +- std over 5 solver seeds (`--rnd-freq 0.01`):
+
+| set | policy | PAR-2 conflicts | geomean ratio vs First-UIP |
+|---|---|---|---|
+| flat val | First-UIP | 6 703 +- 1 231 | 1 |
+| flat val | Last-UIP | 10 674 +- 1 445 | 0.76 |
+| flat val | all-UIP | 6 555 +- 1 157 | 0.95 |
+| flat test | First-UIP | 7 574 +- 1 166 | 1 |
+| flat test | Last-UIP | 10 089 +- 1 400 | 0.83 |
+| flat test | all-UIP | 7 686 +- 1 119 | 1.03 |
+| SATLIB flat200 | First-UIP | 684 +- 66 | 1 |
+| SATLIB flat200 | Last-UIP | 814 +- 33 | 0.73-0.97 |
+| SATLIB flat200 | all-UIP | 608 +- 71 | 1.00-1.36 |
+
+SAT instances have heavy-tailed run times, so the seed noise is large
+(+-15-18 % of PAR-2): always compare over several solver seeds.
+
+## Full study
+
+`scripts/study.py` runs everything on one benchmark: sweep on val, best
+(configuration, epoch), retraining with 5 new seeds, test of the baselines
+and the final tables once per solver seed (also on `--extra-test` sets), all
+deterministic policies on val and test, and `OUT/report.md`. It can be
+relaunched after an interruption.
+
+```bash
+python3 scripts/study.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_hard --out results/study_hard \
+  --budget 30000 --depth 10 --lbd 7 --jobs 12
+
+python3 scripts/study.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_flat --out results/study_flat \
+  --budget 30000 --depth 73 --lbd 22 \
+  --extra-test benchmarks_satlib/flat200-479 --jobs 12
+```
+
+Defaults: rewards conflict/lbd/backjump, alpha 0.01/0.1, gamma 0.9/0.99,
+epsilon 0.1, 2 and 3 actions, 10 epochs, sweep seeds 1-3, final seeds
+101-105, solver seeds 1-5, `--rnd-freq 0.01`. Rough cost on 12 cores:
+~35 min for `benchmarks_hard`, ~2 h for `benchmarks_flat`. Note that the
+pooled Wilcoxon p-value of the RL row pools the 5 tables, which are not
+independent samples; prefer the per-run values.
+
+Note: on the extra test sets the thresholds of the training benchmark are
+used (e.g. depth 73 on flat200, whose searches are shallower), so that
+result measures transfer, not a tuned policy.
+
+## All deterministic policies (upper bound)
+
+With 4 states there are only 2^4 = 16 deterministic policies with 2 actions
+(3^4 = 81 with `--actions 3`), and any frozen Q-table is one of them.
+`scripts/all_policies.py` evaluates all of them, which shows the best result
+reachable with the current state definition:
+
+```bash
+python3 scripts/all_policies.py --actions 3 --out results/all_policies_val -- \
+  --solver cmake-build-release/minisat_core --instances benchmarks_hard/val \
+  --budget 30000 --depth 10 --lbd 7 --jobs 12
+```
 
 ## Analysis
 
@@ -116,16 +225,44 @@ Prints learning curves (mean over seeds), final Q-values with the gap between
 actions, test metrics (mean +- std over the RL tables) and depth/LBD quantiles.
 Writes CSVs (and PNG plots if matplotlib is installed) to `--out`.
 
-## Harder instances
-
-The default instances are solved in ~200 conflicts, so every policy solves
-100 % and times are noise. Generate harder ones in a new directory, e.g.:
+For the results of `scripts/study.py` (directory holding `study_hard/` and `study_flat/`):
 
 ```bash
-python3 scripts/generate_cnf.py --out benchmarks_hard --variables 150 175 200
+python3 scripts/paired_stats.py results_serveur      # paired tests, bootstrap 95% CI, val/test Spearman
+python3 scripts/make_report_figures.py results_serveur figures   # report figures (needs matplotlib)
 ```
 
-then check their difficulty with a baselines-only `run_experiments.py` run.
+The server results are in `results_serveur/` (per-episode CSVs are not committed) and
+their analysis in `results_serveur/ANALYSE.md`.
+
+## Harder instances (`benchmarks_hard`)
+
+The instances in `benchmarks/` are solved in ~200 conflicts, so every policy
+solves 100 % and times are noise. `benchmarks_hard/` was generated with:
+
+```bash
+python3 scripts/generate_cnf.py --out benchmarks_hard \
+  --train 210 --val 60 --test 120 --variables 150 175 200 --ratio 4.3 --seed 2026
+```
+
+Use them with `--budget 30000`. Baselines with that budget:
+
+| set | policy | solved | PAR-2 conflicts | geomean ratio vs First-UIP |
+|---|---|---|---|---|
+| val | First-UIP | 90 % | 13 299 | 1 |
+| val | Last-UIP | 78 % | 19 501 | 0.71 |
+| val | all-UIP | 92 % | 12 503 | 1.04 |
+| test | First-UIP | 85 % | 14 802 | 1 |
+| test | Last-UIP | 78 % | 19 355 | 0.69 |
+| test | all-UIP | 86 % | 14 809 | 0.91 |
+
+These are single deterministic runs (`--rnd-freq 0`). With `--rnd-freq 0.01`
+and 5 solver seeds, the geomean ratio of all-UIP is 1.08-1.09 on both sets
+(PAR-2 about -3 %), i.e. the sign of a single run is not reliable.
+
+Median decision level / learnt LBD on these instances (random policy): 10 / 7,
+hence `--depth 10 --lbd 7`. Size 225+ becomes much harder (median > 100k
+conflicts).
 
 For timing comparisons, build Release and use
 `cmake-build-release/minisat_core`. Leave `--trace` disabled.
@@ -153,7 +290,7 @@ Additional evaluation output:
 
 | File | Contents |
 |---|---|
-| `summary.csv` | Per policy: solved ratio, timing, PAR-2 conflicts, conflict ratios against First-UIP, wins/losses, Wilcoxon p-value, Last-UIP fraction |
+| `summary.csv` | Per policy: solved ratio, timing, PAR-2 conflicts, conflict ratios against First-UIP, wins/losses, Wilcoxon p-value, Last-UIP / all-UIP fractions, literals removed by all-UIP per conflict |
 
 `par2_conflicts`: mean conflicts with unsolved instances counted as 2 x budget.
 Conflict ratios are First-UIP conflicts / policy conflicts (> 1 is better),
@@ -167,7 +304,7 @@ Status values:
 - `UNSAT`: unsatisfiable; this is a normal result.
 - `INDETERMINATE`: unfinished, such as reaching the budget.
 
-Trace actions: `0 = First-UIP`, `1 = Last-UIP`. The trace `state` uses the
+Trace actions: `0 = First-UIP`, `1 = Last-UIP`, `2 = all-UIP`. The trace `state` uses the
 LBD of the previous learnt clause (`previous_lbd`), not the current one.
 
 ## Project structure
@@ -186,8 +323,14 @@ LBD of the previous learnt clause (`previous_lbd`), not the current one.
 | `scripts/experiment_io.py` | Shared experiment logging |
 | `scripts/sweep.py` | Hyperparameter sweep on the validation set |
 | `scripts/analyze.py` | Learning curves, Q-table and test summaries |
+| `scripts/all_policies.py` | Evaluate the 16 deterministic policies |
 | `scripts/generate_cnf.py` | Random 3-SAT dataset generator |
-| `benchmarks/` | Training, validation, test and smoke-test CNFs |
+| `scripts/generate_flat_gcp.py` | Flat graph colouring dataset generator |
+| `scripts/study.py` | Full study pipeline on one benchmark |
+| `benchmarks/` | Training, validation, test and smoke-test CNFs (easy) |
+| `benchmarks_hard/` | Harder train/val/test CNFs (n = 150-200, budget 30000) |
+| `benchmarks_flat/` | Flat graph colouring train/val/test (300-402 vertices) |
+| `benchmarks_satlib/` | SATLIB flat200-479 (external test) |
 | `results/` | Experiment outputs |
 | `CMakeLists.txt` | Build configuration |
 

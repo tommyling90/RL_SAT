@@ -13,7 +13,8 @@ from pathlib import Path
 FIELDS = ['episode', 'epoch', 'mode', 'training_seed', 'agent_seed', 'solver_seed',
           'instance', 'instance_sha256', 'status', 'returncode', 'conflicts',
           'decisions', 'propagations', 'total_reward', 'terminal_reward',
-          'has_terminal_reward', 'first_uip', 'last_uip', 'solve_wall_seconds',
+          'has_terminal_reward', 'first_uip', 'last_uip', 'all_uip', 'all_uip_removed',
+          'solve_wall_seconds',
           'solve_cpu_seconds', 'process_wall_seconds', 'table', 'table_sha256',
           'trace', 'stdout', 'stderr']
 
@@ -105,8 +106,10 @@ def run_episode(solver, instance, options, out, episode, epoch, mode,
 def snapshot_table(table, out, episode):
     lines = Path(table).read_text().splitlines()
     header = lines[0].split()
-    if header != ['RL_SAT_QTABLE_V1', '4', '2'] or len(lines) != 9:
+    if (len(header) != 3 or header[:2] != ['RL_SAT_QTABLE_V1', '4']
+            or header[2] not in ('2', '3') or len(lines) != 1 + 4 * int(header[2])):
         raise ValueError('Unexpected Q-table format')
+    actions = int(header[2])
     dest = out / 'qvalues.csv'
     exists = dest.exists()
     with dest.open('a', newline='') as f:
@@ -115,4 +118,4 @@ def snapshot_table(table, out, episode):
             writer.writerow(['episode', 'state', 'action', 'q_value', 'updates'])
         for i, line in enumerate(lines[1:]):
             q, updates = line.split()
-            writer.writerow([episode, i // 2, i % 2, q, updates])
+            writer.writerow([episode, i // actions, i % actions, q, updates])

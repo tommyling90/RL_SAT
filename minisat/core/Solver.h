@@ -148,6 +148,7 @@ public:
     double    garbage_frac;       // The fraction of wasted memory allowed before a garbage collection is triggered.
     int       min_learnts_lim;    // Minimum number to set the learnts limit to.
     bool      last_uip;           // Use Last-UIP for every conflict (option -last-uip).
+    bool      all_uip;            // Use all-UIP reduction for every conflict (option -all-uip).
 
     int       restart_first;      // The initial restart limit.                                                                (default 100)
     double    restart_inc;        // The factor with which the restart limit is multiplied in each restart.                    (default 1.5)
@@ -168,6 +169,8 @@ public:
         bool has_terminal_reward = false;
         uint64_t first_uip = 0;
         uint64_t last_uip = 0;
+        uint64_t all_uip = 0;
+        uint64_t all_uip_removed = 0;   // literals removed by all-UIP reduction (vs the 1UIP clause)
     };
 
     const EpisodeStats& episodeStats() const
@@ -280,6 +283,9 @@ protected:
     void     analyzeFirstUIP  (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
     // Last-UIP: like analyzeFirstUIP, but stops at the decision of the conflict level
     void     analyzeLastUIP   (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
+    // all-UIP reduction: 1UIP clause, then the literals of each lower level are replaced
+    // by that level's UIP when this shortens the clause without adding a level (LBD kept)
+    void     analyzeAllUIP    (CRef confl, vec<Lit>& out_learnt, int& out_btlevel);
     void     analyzeFinal     (Lit p, LSet& out_conflict);                             // COULD THIS BE IMPLEMENTED BY THE ORDINARIY "analyze" BY SOME REASONABLE GENERALIZATION?
     bool     litRedundant     (Lit p);                                                 // (helper method for 'analyze()')
     lbool    search           (int nof_conflicts);                                     // Search for a given number of conflicts.
@@ -345,6 +351,12 @@ protected:
 
     int rl_last_lbd = 0;
     double rl_pending_reward = 0.0;   // reward of the last cut choice, given at the next update
+
+    // Work space for analyzeAllUIP.
+    vec<int> alluip_level_count;
+    vec<int> alluip_levels;
+    vec<Var> alluip_toclear;
+    vec<Lit> alluip_new;
 
     // Level stamps for LBD computation (avoids one allocation per conflict).
     vec<uint64_t> rl_level_stamp;

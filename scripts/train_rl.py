@@ -23,6 +23,8 @@ def main():
     p.add_argument('--alpha', type=float, default=0.0,
                    help='constant learning rate; 0 = 1/(n+1) per state-action (original)')
     p.add_argument('--reward', choices=['conflict', 'lbd', 'backjump'], default='conflict')
+    p.add_argument('--actions', type=int, choices=[2, 3], default=2,
+                   help='2 = First/Last-UIP, 3 = First/Last/all-UIP')
     p.add_argument('--depth', type=int, default=10)
     p.add_argument('--lbd', type=int, default=5)
     p.add_argument('--epsilon', type=float, default=0.1)
@@ -66,7 +68,8 @@ def main():
                        f'-rl-depth={a.depth}', f'-rl-lbd={a.lbd}',
                        f'-rl-epsilon={a.epsilon}', f'-rl-gamma={a.gamma}',
                        f'-rl-penalty={a.penalty}', f'-rl-alpha={a.alpha}',
-                       f'-rl-reward={a.reward}', f'-rnd-freq={a.rnd_freq}']
+                       f'-rl-reward={a.reward}', f'-rnd-freq={a.rnd_freq}',
+                       f'-rl-actions={a.actions}']
             if table.exists():
                 options.append(f'-rl-input={table}')
             row = run_episode(solver, instance, options, out, episode, epoch,

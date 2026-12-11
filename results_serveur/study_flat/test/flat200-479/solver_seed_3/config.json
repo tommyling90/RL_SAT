@@ -1,0 +1,453 @@
+{
+  "created_utc": "2026-12-11T03:05:49.816556+00:00",
+  "config": {
+    "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+    "instances": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479",
+    "tables": [
+      "/home/jukpo/RL_SAT/results/study_flat/final/seed_101/qtable.txt",
+      "/home/jukpo/RL_SAT/results/study_flat/final/seed_102/qtable.txt",
+      "/home/jukpo/RL_SAT/results/study_flat/final/seed_103/qtable.txt",
+      "/home/jukpo/RL_SAT/results/study_flat/final/seed_104/qtable.txt",
+      "/home/jukpo/RL_SAT/results/study_flat/final/seed_105/qtable.txt"
+    ],
+    "out": "/home/jukpo/RL_SAT/results/study_flat/test/flat200-479/solver_seed_3",
+    "budget": 30000,
+    "depth": 73,
+    "lbd": 22,
+    "solver_seed": 3,
+    "rnd_freq": 0.01,
+    "order_seed": 3,
+    "jobs": 16,
+    "trace": false
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "platform": "Linux-6.1.0-57-amd64-x86_64-with-glibc2.36",
+  "git_commit": "6c693abe2d3b50cff904baf0f1041ef42840f2f9",
+  "git_dirty": true,
+  "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+  "solver_sha256": "6713d14abc7bb834398b85ebd649423cc0e4658005f28bf3bffe22479107f93d",
+  "instances": [
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-1.cnf",
+      "sha256": "f8516312492ea618618ffb65b0052dbfc8c3563c4ee5c341d24bf5b84e30f39f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-10.cnf",
+      "sha256": "211ba100787590ee5694c428c6ec00a5eb41039a1fca2c97dd241b845fff8ad4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-100.cnf",
+      "sha256": "a36dbcbb9fbc4fa7a38b006d92a90d9bb13a24ae9793bdb652df652da698d9fb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-11.cnf",
+      "sha256": "aff4783537aac1926a05f4d66129aa30e6e6ea254c1eb43f1aea2e38edbe2b52"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-12.cnf",
+      "sha256": "41c1b36d5f27356313a5a5600c2b04667211b7bd2021a91afd8f48f3b2b54f4b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-13.cnf",
+      "sha256": "9ee29df4d3137a495d9ec8a4db174cecd72382a0307316db72774c2450c6370b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-14.cnf",
+      "sha256": "e106756e606efe8519cd347abb01284676f661bfebd15b899ae80c9ed42e6d8e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-15.cnf",
+      "sha256": "51008ad96f2e723e606fec4aa5a98a4558fa3820d952e6d8275a468bd2b0779a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-16.cnf",
+      "sha256": "2d9d77f4cfbc8272e78cd13bc7e5b352ee10f678c58caed3aad9d8ebd4fccc21"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-17.cnf",
+      "sha256": "c421fcf1c405b4fc2e92f31a1aa1c9fb729f7877062330a7649d03216c55393e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-18.cnf",
+      "sha256": "8c92511ae9bce3143d4d4ecd1382a86847928ce1eaed6524a7eb6137c829bca5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-19.cnf",
+      "sha256": "79419fc1899c90cf1de1435d9449f18d4637e3202790c80df2bad2be23bbf609"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-2.cnf",
+      "sha256": "b48527a20b6324333fd9681e0468dc03930da4466653b2ff8782c897b2369ea7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-20.cnf",
+      "sha256": "2b8512b2c60defceb25c1aab77c7a3fded0909de3c7df373f5bbeeca1d37a0ac"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-21.cnf",
+      "sha256": "768057fc768e6fe5a1a60838a9d0b6dd0070db93b30bc2ed0dfa1cc0898d319a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-22.cnf",
+      "sha256": "42c7ad26c98e8b148bdb6a1310426120c369ea68e1133f166af3a800855a3275"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-23.cnf",
+      "sha256": "eedc8dc1b8455cfdccc5fc295d941b3b93636aaba941ace93c115be333259f12"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-24.cnf",
+      "sha256": "4a5d42bf6b0e9a3d535f3bbae344c50145b3dd5f8e82922cdeccf549fe799c38"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-25.cnf",
+      "sha256": "a9e24361d10980023fd15b9b39a04d770c33a6bdb963802acac733683870ef9a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-26.cnf",
+      "sha256": "64bebc2c1c14f9d18f32bfdf29d09f70e7665931fdf3892fb0a50a06351113ef"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-27.cnf",
+      "sha256": "0c17fe858fe4a1a470706631dfcd5e56994dc46ec615c5212fc5c6ff376a1ef4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-28.cnf",
+      "sha256": "0fcee5d2af4c99d1b5c1135ce00f9c24057198a80ab17f97e0d5463d6825352b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-29.cnf",
+      "sha256": "81dcb56e0c003a41d95217c15b0e226764b0110c54fe5cbd0f122eaa9abfa4ec"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-3.cnf",
+      "sha256": "647b7edb568f358ae65fe4323f496638f636fb90902dcde900793b2fe4067aff"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-30.cnf",
+      "sha256": "f86fdf3c40ec8cba1930b2e911274a4234e7c71b4fa0f7abdee0279710019f0a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-31.cnf",
+      "sha256": "c4648f9163b028bf1c8fb428532a4016480b6af5ddb93ceefeca8c6507ca9e43"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-32.cnf",
+      "sha256": "bbe44c3e9e5df91b42e85abc4432d39341da89e124a47ba2a748cd03ab3c470d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-33.cnf",
+      "sha256": "be8f06e82426f4ab411049a2d10e0ad9b21cf173f2e79afb790acfa7ac70c4a5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-34.cnf",
+      "sha256": "23d5c9de7f9e0692d4ecf0580cb40cad339b8b44e4c0a71f7d02df8a382f920e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-35.cnf",
+      "sha256": "c711d16050357b65233b0e32388390fd4378c8f846bc84503e37aa8790ef35a4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-36.cnf",
+      "sha256": "3efa91c974eb2497c62d742e3d1a01b3c062d4fb01ae1869ff6056c168f7f20b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-37.cnf",
+      "sha256": "c93f4d53252467ebf789108ca1296e27aeae791f82be7f61ae5fddeeb8eb4b6e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-38.cnf",
+      "sha256": "2f64b3872472cf8e07d9ccfa8c3f5a7a5a32a5e86a0a1936afc02ed6cc7486be"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-39.cnf",
+      "sha256": "e3d07612e4b276825b1ac524f3b927f7a635e4772fae7498559e97680b278898"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-4.cnf",
+      "sha256": "6e04705af7542e0607e746ec651c07f6785612e4a3101d850854ad7eb660cd7f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-40.cnf",
+      "sha256": "5920670698ce539ccb1dc427670fb04a3961a6643ae1d97cf6082ffadf7a73f1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-41.cnf",
+      "sha256": "12a706703831a05829978b3183a57b706a2e4b281a34b036aa1962435a02a548"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-42.cnf",
+      "sha256": "35ccebb0182284a7c75783f67d864187a4b2762110920e8fca887cd1ab3478fb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-43.cnf",
+      "sha256": "28f1a9771ccfa5e8ee99cc3ba3be619752adc694d21f6d5ce05d591f89e36696"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-44.cnf",
+      "sha256": "8ed5fc0a28bae0309548bb50eb44cbf16643966fe368cc89a342066b495b0540"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-45.cnf",
+      "sha256": "17e9903a95a5c965022e6722a8864e5bac420c1e3d73ebbbfabdf9f1e4376849"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-46.cnf",
+      "sha256": "beb4ed1279cb03b50cf080e2a6fc11d8a5d8be89289ef918f23a529784c4dbf0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-47.cnf",
+      "sha256": "abd0e5161a6976391c27ce66bfc66973b9c3dafb443b813d6b4f48ce71dfee48"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-48.cnf",
+      "sha256": "48b561ade122c54d9b90aa3c0fc06cf02b0436e2a18574a65154f4874bc5a709"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-49.cnf",
+      "sha256": "3128a2910fbfc1cedd76854d5783b76a59dc1c83ae169edaecd34f5951ae7752"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-5.cnf",
+      "sha256": "2d3084e564c9de3568933a2984ff48bf033238bc1ebf8195a1b6f999ecc95306"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-50.cnf",
+      "sha256": "a14709485d9ce4b076d842174f249f56a879f6dcf6ed88f6b1a5b97784091a3b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-51.cnf",
+      "sha256": "5c3d52cbb793483fb1abfe54d723dde5d70a1d5f85fcba217c4e3859dd000de1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-52.cnf",
+      "sha256": "099540385508ba08f0394186ae853179c8a8ed1e66b5e85350fb69bd81a28601"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-53.cnf",
+      "sha256": "b450a31ed57f8cd825d067def20efcc6bd2914ea87e362ea0949bb013a3c7528"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-54.cnf",
+      "sha256": "5eacd3d92e3d23e85b3c8e5aada03b1843e33089044cd0194d98175d34b45d03"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-55.cnf",
+      "sha256": "aabc016af6b751a93d777f1398cf10958759c280ac1946fc04f40e1676665076"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-56.cnf",
+      "sha256": "0beb8510bf58f42d2e266bb2317d18115379ffe9bab6f3de6b3c87c44d6edb45"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-57.cnf",
+      "sha256": "78e355466d574eb1529547edb2f22ebf7359248d762a1745a386ab16d9f99824"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-58.cnf",
+      "sha256": "765863c57d45cb41ac7b16c4a2ba3d1d44e21ec2c07733ba1dbb14398964daf7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-59.cnf",
+      "sha256": "727122595b1fe33c753f7213fc06c60ab5d1d1f3a7512841b09c65e8d4f62098"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-6.cnf",
+      "sha256": "5994035a9d55e44c194d8bce0c4f83a17cb63a24d1109a1b48cbbac86d22cdd1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-60.cnf",
+      "sha256": "15c85f1933ee17f3556f6a9bd9576162d2eea6709a6cd0c62bb9416e32ba4fe0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-61.cnf",
+      "sha256": "872d5f8ab4a8a4d2723a5cd645b814000a51a3a2acb944fb5497be26591cad10"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-62.cnf",
+      "sha256": "f09ac4b7e7ba877877390e67c0b5e038d5e80222e4d3ae321ff4617201c88dad"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-63.cnf",
+      "sha256": "6b96952969395627f2eb8359caf244fc937863d74a32898aacacee03999b2709"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-64.cnf",
+      "sha256": "35b81504c10dbde4b913818881fe84ff51bb55dca452fb4346db14e9351d0505"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-65.cnf",
+      "sha256": "e88a9cc8be790cf8e038643237cec91eaf548a59c21ef316693e99c46b8b5dbc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-66.cnf",
+      "sha256": "74b0ccaf8cfaf6f76d887d1bfdfa7739488d8018ba9f8516b83e5278c663faca"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-67.cnf",
+      "sha256": "c82881c44c6b0dfe4a30236725e4bb7255b5b828d3e518902f5d6e404a6bece4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-68.cnf",
+      "sha256": "8385c705a2bc3281c6f252eea2398e6aec71d1e717d765319a0303a447a8775a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-69.cnf",
+      "sha256": "a5b9e6c57d1d24f36a62bd3c813abaceb7c124616b130e0160ae9d63cfd02596"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-7.cnf",
+      "sha256": "c40913c31ea3992c5853e97e185d0fab92119e3a1b89642e1d73fda74950eded"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-70.cnf",
+      "sha256": "30e38d0219320eca8afa72d4cfdcffe78821e12370252e66a8a2ad4a6d149bdb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-71.cnf",
+      "sha256": "d877292fef5b181106d7e342268af0c93c5ca4ae7f0df10dadb335ca7c7dfcee"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-72.cnf",
+      "sha256": "ca7f210e1eafa2c8a3db0638a6d7df81ee002c1a214c137dba4047986723b189"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-73.cnf",
+      "sha256": "085508c142791efb023f4f67d3f41bd832f554477365d7d12b4753f0793868f1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-74.cnf",
+      "sha256": "23ff80118c9f6a1e37914c455b91cfe887135b8a35fc565f726f478023a386d0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-75.cnf",
+      "sha256": "fecf6f10809016d6db6ddbe693f1d0db6cf7f2e47cfdf6f9463770977a9c5bc8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-76.cnf",
+      "sha256": "2d30820cbf9bb61848477bea09aec93303b59713b5cfffe7d04894a431b3fc30"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-77.cnf",
+      "sha256": "0c65c506d970994cce4f84c41602cce9494090a8f66b83aa7e59205d3663959f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-78.cnf",
+      "sha256": "064cda2f870edd09c0be97b7e89cd12c0bb6cfd50f840b9a7edb263450da62b6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-79.cnf",
+      "sha256": "0777f0b8cd82605d4501bc339b4af3c647877a7953987209d670958ac094540e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-8.cnf",
+      "sha256": "ad98e4a216afa4dea80baca382080d90bffd98353686f81c10410ce4ebe9404f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-80.cnf",
+      "sha256": "e8da5bd94805bd9ecb6333eddef02a379947025f88c4bfa8c7df73aa3d096dd7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-81.cnf",
+      "sha256": "6e64d35f8677aed3107349f2d2ad0035790add265acc07152d64017b3eca54c0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-82.cnf",
+      "sha256": "4a41b7407d3a701cd175bbb81581e75c5056c3304aea6b602e559948b353c434"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-83.cnf",
+      "sha256": "3c66b717116452a2ba6a98d0ed3c17f5aa5e2ee979f29f526c88f88ddae3f0f8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-84.cnf",
+      "sha256": "0531e4a3ae0eabf6db5c4d52655cbd4171420eb188ac9c0a32c07e5e85a0266c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-85.cnf",
+      "sha256": "85e173c64653334f373d500e90ddaaeb046ad99d429c8493e88d7ca5650b1e27"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-86.cnf",
+      "sha256": "3561132323d57e7e62a95429685bd04abfb76a3b77bb47fa640321dc696deba0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-87.cnf",
+      "sha256": "3632eb948adf8c9b11db94a125cc49b8316e636104649e55d0b80b8174ef2d98"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-88.cnf",
+      "sha256": "ecb8fd6a6784f001dcd86c19d6264137f95e6cfc2b1513630f7a9813e6106f5c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-89.cnf",
+      "sha256": "7eafdf8a26204430cc478305cfd3b31d3447b1604dc806874ce40f353e21c81e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-9.cnf",
+      "sha256": "c630bdfd19aa055ddb79aabeadb8e485b80272613e27d4eb962d6fdcbe1910a9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-90.cnf",
+      "sha256": "a26ce4e84ee5eaa89eb2dedb2ed03e6978a6f2502d8db5eaf1037454770ad259"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-91.cnf",
+      "sha256": "6d7160590639fc8429a3d9d4406f154b94c9c0070a0baf29137d5c9864d217fc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-92.cnf",
+      "sha256": "a60fcf1e7bdedf4f00a51603beb61535dfc161e2758d7a8857576d7d81ce2e44"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-93.cnf",
+      "sha256": "7a3ea17e5c3ac831a1b746ea21a0073f4e399cba6c51b3763fe38ffb255cb429"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-94.cnf",
+      "sha256": "8fcae475619ec0ba3bccf20abaf8ccdc63f1389f3e2c0a4b2b25b008065020ab"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-95.cnf",
+      "sha256": "5afa735289702a7bee236cfb0eaf0327beded2a11ce8f9a0a33e1d74c2677e3a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-96.cnf",
+      "sha256": "0ccdac7a665d8bd322b516c5458d3ce1a9a05e63fadf8dd582b0f55d49d70b37"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-97.cnf",
+      "sha256": "c79ac4d3a8a4120f02242466e9da62fe99e4ae176abf8035ca6639017b03bc79"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-98.cnf",
+      "sha256": "9f54fa0985423cbc4f3b2b4eaa539b8bcf385f4e69438ea87d4a67b9c775c560"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_satlib/flat200-479/flat200-99.cnf",
+      "sha256": "7a4ae4e81c5bf4c6b3e8dcc5af753288fd5b27e004e72d28713da7878c9af0bf"
+    }
+  ],
+  "tables": [
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_flat/final/seed_101/qtable.txt",
+      "sha256": "1311c627120562125b5e611c9cbba04f474318fbc880d7f90aace5efd7e6d707"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_flat/final/seed_102/qtable.txt",
+      "sha256": "d7247c7ccd1c5a7d99b0f2728644829358649a9a6594122266748d5ea6179a69"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_flat/final/seed_103/qtable.txt",
+      "sha256": "918b7fe2723197383045a721ec0404766f009501e41a370973e35f929724f7c5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_flat/final/seed_104/qtable.txt",
+      "sha256": "2b2ab6bb36efa1073d07ebabefcfbb1ae3fb29dceb99d306e83c5ca423cc1f91"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_flat/final/seed_105/qtable.txt",
+      "sha256": "ff77d0d58d74997923a028ff5fd8edc062cc0cf59eda14f626df0d55d8125d35"
+    }
+  ]
+}

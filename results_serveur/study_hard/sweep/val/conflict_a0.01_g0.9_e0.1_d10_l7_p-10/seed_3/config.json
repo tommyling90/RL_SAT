@@ -1,0 +1,318 @@
+{
+  "created_utc": "2026-12-11T01:50:15.296058+00:00",
+  "config": {
+    "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+    "instances": "/home/jukpo/RL_SAT/benchmarks_hard/val",
+    "tables": [
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_001.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_002.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_003.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_004.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_005.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_006.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_007.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_008.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_009.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_010.txt"
+    ],
+    "out": "/home/jukpo/RL_SAT/results/study_hard/sweep/val/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3",
+    "budget": 30000,
+    "depth": 10,
+    "lbd": 7,
+    "solver_seed": 3,
+    "rnd_freq": 0.01,
+    "order_seed": 42,
+    "jobs": 1,
+    "trace": false
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "platform": "Linux-6.1.0-57-amd64-x86_64-with-glibc2.36",
+  "git_commit": "6c693abe2d3b50cff904baf0f1041ef42840f2f9",
+  "git_dirty": true,
+  "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+  "solver_sha256": "6713d14abc7bb834398b85ebd649423cc0e4658005f28bf3bffe22479107f93d",
+  "instances": [
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0000.cnf",
+      "sha256": "7e316c66f6d8235dc70379cb5756a49306d4883159d9640d61ee8df23d0f2343"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0003.cnf",
+      "sha256": "64cb9c481472ee71c92e8d8c35198c29f58db0144add7ff05968aa6966c8b99e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0006.cnf",
+      "sha256": "fdfa84acdaa7ddefd767673f5254e7024e0f317d22574bed06b2359189f95d06"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0009.cnf",
+      "sha256": "f08bc7b12b932be67c13d512b36a9663e56461562f114778def8ada8b00e5e15"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0012.cnf",
+      "sha256": "8802b0b1bf1dbc584d78b0fb3d37fbbbc7cf36e8808b94e0bbfa768fc697eac0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0015.cnf",
+      "sha256": "afac6ab210afddc7de02f4d5a20795fce81f8b322ed4ba6bbc6239d7a4b4e0d5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0018.cnf",
+      "sha256": "10ee9a282f278afbcca1537ee25bf0dbc81607e67d9a873e8a0ac59504ce5058"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0021.cnf",
+      "sha256": "8bab8348a65060c085b0a3055345c1b43c011a16f417c5fc8ca6a4ffe4bdc90f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0024.cnf",
+      "sha256": "927908a6e9dc724b83649c801fd0daaf5084246b7af5d6c0a2de7b86827a691a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0027.cnf",
+      "sha256": "5fd51d1d61bc679f8a51720e8e368a1619421626b6498b8375b01042f871b784"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0030.cnf",
+      "sha256": "d60905eb2d3cf4367b02c33c98048923343e59e88ab7da2d43281e485cc7c130"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0033.cnf",
+      "sha256": "553d461e627f0f1b29bac4ab3eec52efa3183300074975993322ab8986b47af6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0036.cnf",
+      "sha256": "0a84f12404d048f1eb54f556bfa2d7acd283285e04e53cf5a802600b37f7a917"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0039.cnf",
+      "sha256": "d0ce7ecac0b1658824872e8c1bcef3b7f848de16f71eacf40a58ffc44eb57cc9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0042.cnf",
+      "sha256": "05e7276fcd91738f6b31996a4054e19968d5028eb38c680324637b41cab57b1f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0045.cnf",
+      "sha256": "b71dd879947477ea041872c66fe4290e1ba40726bacdfb52a5d7b733fe67a28e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0048.cnf",
+      "sha256": "82bd7428500e101ca3b40b33692c0afef490c71053abfb3a657ebc717910cf40"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0051.cnf",
+      "sha256": "ab68a3ff9e74e673a909dea0e682e86fa4633fcfb00eee4f82d94204287e91f6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0054.cnf",
+      "sha256": "c7091c1780239910dc2c2df8ac17871e32d053cdb133baadc6fbdac2fedab8e3"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0057.cnf",
+      "sha256": "f319f1df9b2e0d79d3d7ffc2e3ac925ef90f06dc7c7365388804b55eb10f088b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0001.cnf",
+      "sha256": "000189861a19886a4b2c2d9e900a578407263e9e4196089e8baadba8df5e0575"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0004.cnf",
+      "sha256": "5244a4f46d77612c279bef48284380054b11b626a98a5eb0fad89837adb1f262"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0007.cnf",
+      "sha256": "781482fd4a28499b74d210f142eddeb8f621fae81cf8bc6997939c845ab7441a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0010.cnf",
+      "sha256": "85a9082e344afe50e7b3fe5b8361a6382b882c277bd6cd76bb29da55d6ed7b71"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0013.cnf",
+      "sha256": "eae03893613d2fa57ff221af9b04e54f588bd9e0fb6608637353591cb2391761"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0016.cnf",
+      "sha256": "3ce883af5ba83e7e5640d1872ed966179964aa0f313ba2fcb695447d75251ef6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0019.cnf",
+      "sha256": "147e44d5cf9b871f283b1555b03d45873757a0868609fa1378210295b2b88b52"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0022.cnf",
+      "sha256": "0662fc53c0d35307d97b15e48943d3691960eeeaeebd92881c045a195195dbe7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0025.cnf",
+      "sha256": "d12a37333a7ca96239083f898a40765b8a7a31a0e76fc07894b8a14448598393"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0028.cnf",
+      "sha256": "99cf274e281c3a5b43f791e7e7f4a5e9c11d4bed2c59df9bf37c60556756d8f5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0031.cnf",
+      "sha256": "9b15d3584530d2831029c5eb17ba0c46d29d72f10e56597f8a0b15e012301279"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0034.cnf",
+      "sha256": "c8f50d0ee18e83c3cd1e1019ae91cc9a31cd240206574f051246356b103a12ab"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0037.cnf",
+      "sha256": "b966721944b4518dfafa7f5b6df32c42be60d0b642461b2a76bf63220315f116"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0040.cnf",
+      "sha256": "2b4eede732160fc767ad9a8f6091014bbe9394f262415b53e2ca6c17158a220e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0043.cnf",
+      "sha256": "09bd85f7e3aa3ee16b8b9006b70ecb16bbe2a29e57d38ce3e466d2efb267cb1d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0046.cnf",
+      "sha256": "2fd5ef5200a1cbd57894d28beb2fec4b86646eba283d423a8e0b6f055dbca0db"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0049.cnf",
+      "sha256": "bf49e8b4ed5442fc67717a36d5c109092620d0efe9eb6c2dca74fc0a920e7cb5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0052.cnf",
+      "sha256": "dc052f56a262b41a9dc8c62f026bf0c9f521ab1d14eb826c315e99b7b96ecbb5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0055.cnf",
+      "sha256": "2c443b2ed62e33de80a87e265250a307b02b957e54c861b1c6ddae1285e29613"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0058.cnf",
+      "sha256": "b727461eb75c21db708ef73f47fbe678c9c20d550424e0116935ba90a0ad89b4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0002.cnf",
+      "sha256": "29955d0da6b2c3b7863464b36b9d2a05e0f49aa6a446f9b96d549b12a1b3807d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0005.cnf",
+      "sha256": "f7df429e6725b2d08bc11e5ddcce06d80df2577a83e14be5332e5d3e6cb98fd6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0008.cnf",
+      "sha256": "69ecfa4b461e238b44521383c86e1c5d458ed5d9d2a5823417e33a63a4d51cea"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0011.cnf",
+      "sha256": "87504354608a56ec05ee9716906ce2215c49709149232b02660a7d41f866d6a1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0014.cnf",
+      "sha256": "94363973927e6a780524e61314b5df89428b4b7c1d7cbe70562e6a3e850b8602"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0017.cnf",
+      "sha256": "610364a1567508ec3ecd359efb7185ff077133fbeac42d15c5164d3e6f51fbbc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0020.cnf",
+      "sha256": "5f6d842f3cee23b04ed733ade5688d24048d3cb8293062da990f775bdb3ebffa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0023.cnf",
+      "sha256": "9dc2bef2c4daf8dd7e5e356b7e2a7c6dbf37102681d44eebd4d6ab2a80f75f46"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0026.cnf",
+      "sha256": "d27c187fffb203595ab7d0d6bc80a39d9280e82c772bf45d2f1b37b9da8aa19c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0029.cnf",
+      "sha256": "7ca316a7e895359cf763f2f47bcf5dd1be009d0eba78a0f887ec689b0479f984"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0032.cnf",
+      "sha256": "477e3a00f691faf034eb1946e500d01aba79251accc7d9bd56b48b6d4a752bca"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0035.cnf",
+      "sha256": "03fedacfa443862d4b24b7c98ed08fedafe1ef2dadd3bcc3f37e7cac9e41d237"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0038.cnf",
+      "sha256": "c83067cc155cf83ea05cd2a6d0d89e29b6d926fd5d5ce5393766da9b107884e2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0041.cnf",
+      "sha256": "793bf1d1cc3253d5b5054c2d0de6348d22ff33654b20ee87b98dea1793d4a22b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0044.cnf",
+      "sha256": "5c345a184e18601e29903cc635be7560504d74c2f92326c5516c2d99a666c7ee"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0047.cnf",
+      "sha256": "3e28ff7958bdbbfb29df24c4e806c64a6adf4e5b8931a97b522decdd8540bb60"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0050.cnf",
+      "sha256": "f7771cfe1f97f4cb5a02b9a92d6d73f0a51376bd80e32efa2072adb02eed310f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0053.cnf",
+      "sha256": "9362c44c179aa88c0422abba115542bfb75ffb89591e401d0744cd85ee34cb19"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0056.cnf",
+      "sha256": "dc4e9c1cfb72426b6df8e2699852929f2088c915587811219dd777c6120ec8ab"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0059.cnf",
+      "sha256": "c7ca63eb27d7a9abce76f90add6d4ea3d13df9da9e3eced4cd86551bb5f7b3a4"
+    }
+  ],
+  "tables": [
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_001.txt",
+      "sha256": "755d2cfc06d8dbbb106e1e3366e5c63f9292f178cfc9f9bf336996b3ed9137f5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_002.txt",
+      "sha256": "6d64ed68da22b24250c810fd73c6a9a55b8e63eb2eb662b82323f8eb6316e11b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_003.txt",
+      "sha256": "9b52f1c2a7eca5f7a3e4812ebe7f2a4b5b3c76a48420b40fb01f5652c1c0fdfa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_004.txt",
+      "sha256": "41a9e1018cc7b9d1db10e28ad0addbbe964a46019420f4f8fb3c1f9e66aa92d8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_005.txt",
+      "sha256": "fcc1abb8e9c4c947b031ca112aa5d55e5ba403498566ed381476bb19ede9088f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_006.txt",
+      "sha256": "2c2eb7b8ee05437660f94e0c6af638ac1b3c185e076843082a55613dd3800fa2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_007.txt",
+      "sha256": "75a45303b3d5148415cf93209016ccce1bb3fb6a5918908c459fdfbed7f40da5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_008.txt",
+      "sha256": "7f5e56829194f1446ba299ff9caca588763d3b3cfce754bba99cbcdc8bd588de"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_009.txt",
+      "sha256": "a55855dd2d7295c446cbd1b9edfb9fb1a095bde435791c5a3640ef4a2c755b50"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/sweep/train/conflict_a0.01_g0.9_e0.1_d10_l7_p-10/seed_3/checkpoints/epoch_010.txt",
+      "sha256": "b09f91232c17220593984fad4d0a509f59005c9a8655fb8ccd23075e057cc133"
+    }
+  ]
+}

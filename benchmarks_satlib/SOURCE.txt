@@ -1,0 +1,4 @@
+flat200-479: 100 flat graph colouring instances (200 vertices, 479 edges, 3 colours; all SAT)
+from SATLIB, H. H. Hoos and T. Stützle, "SATLIB: An Online Resource for Research on SAT",
+SAT 2000. https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/GCP/flat200-479.tar.gz
+Used as an external test family (no train/val split).

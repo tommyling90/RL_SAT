@@ -20,3 +20,8 @@ $RECYCLE.BIN/
 # Python
 __pycache__/
 *.pyc
+
+# Gros fichiers de résultats (logs par épisode, régénérables)
+results/pilot_sweep_hard/
+results_serveur/**/episodes.csv
+results_serveur/**/qvalues.csv

@@ -22,6 +22,7 @@ enum class State {
 enum class Action {
     FirstUIP = 0,
     LastUIP,
+    AllUIP,     // First-UIP clause, then all-UIP reduction (Feng & Bacchus, SAT 2020)
     Count
 };
 
@@ -57,6 +58,7 @@ struct AgentConfig {
     double epsilon = 0.1; // exploration
     unsigned int seed = 42;
     bool training = true;
+    int actions = 2;    // actions the agent may choose: 2 = {First, Last}, 3 = {First, Last, All}
 };
 
     // TODO: les seuils à tester et choisir

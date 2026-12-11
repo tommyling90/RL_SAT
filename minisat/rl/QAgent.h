@@ -29,6 +29,8 @@ public:
     // Q-table value lookup
     double qValue(State state, Action action) const;
 
+    int actions() const;
+
     // sauvegarder Q-values et update counts pour entraîner davantage
     bool save(const std::string& path) const;
     bool load(const std::string& path);
@@ -39,6 +41,8 @@ private:
 
     using CountRow = std::array<std::uint64_t, ActionCount>;
     using CountTable = std::array<CountRow, StateCount>;
+
+    double bestQ(const QRow& row) const;   // max over the allowed actions
 
     AgentConfig config_;
     QTable q_{};

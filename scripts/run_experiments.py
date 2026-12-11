@@ -84,7 +84,8 @@ def main():
                          else str(v) if isinstance(v, Path) else v
                          for k, v in vars(a).items()}, files, solver, tables)
     (out / 'tables').mkdir()
-    policies = [('first_uip', [], None, ''), ('last_uip', ['-last-uip'], None, '')]
+    policies = [('first_uip', [], None, ''), ('last_uip', ['-last-uip'], None, ''),
+                ('all_uip', ['-all-uip'], None, '')]
     for i, source in enumerate(tables, 1):
         table = out / 'tables' / f'policy_{i:03d}.txt'
         shutil.copyfile(source, table)
@@ -124,7 +125,7 @@ def main():
         ratios = [reference[r['instance']]['conflicts'] / r['conflicts']
                   for r in paired if r['conflicts'] > 0 and reference[r['instance']]['conflicts'] > 0]
         diffs = [par2(reference[r['instance']]) - par2(r) for r in group]  # > 0: better than First-UIP
-        cuts = sum(r['first_uip'] + r['last_uip'] for r in group)
+        cuts = sum(r['first_uip'] + r['last_uip'] + r['all_uip'] for r in group)
         summary.append(dict(
             mode=mode, table=source, instances=len(group), solved=len(solved),
             solved_ratio=len(solved) / len(group),
@@ -141,7 +142,10 @@ def main():
             wins=sum(d > 0 for d in diffs), losses=sum(d < 0 for d in diffs),
             ties=sum(d == 0 for d in diffs),
             wilcoxon_p=wilcoxon_p(diffs) if mode != 'first_uip' else '',
-            last_uip_fraction=sum(r['last_uip'] for r in group) / cuts if cuts else ''))
+            last_uip_fraction=sum(r['last_uip'] for r in group) / cuts if cuts else '',
+            all_uip_fraction=sum(r['all_uip'] for r in group) / cuts if cuts else '',
+            all_uip_removed_per_conflict=(sum(r['all_uip_removed'] for r in group) /
+                                          sum(r['conflicts'] for r in group))))
     with (out / 'summary.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(summary[0]))
         writer.writeheader()

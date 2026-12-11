@@ -88,6 +88,10 @@ int main(int argc, char** argv)
             "RL", "rl-epsilon", "Exploration probability.",
             0.1, DoubleRange(0, true, 1, true));
 
+        IntOption rlActions(
+            "RL", "rl-actions", "Actions for training: 2 = First/Last-UIP, 3 = + all-UIP.",
+            2, IntRange(2, 3));
+
         IntOption rlSeed(
             "RL", "rl-seed", "Agent random seed.",
             42, IntRange(0, INT32_MAX));
@@ -145,11 +149,13 @@ int main(int argc, char** argv)
             config.epsilon = rlEpsilon;
             config.seed = rlSeed;
             config.training = rlTrain;
+            config.actions = rlActions;
 
             agent.reset(new RL::QAgent(config));
 
             if (((const char*)rlInput)[0] && !agent->load((const char*)rlInput)) {
-                fprintf(stderr, "ERROR: Cannot load Q-table: %s\n", (const char*)rlInput);
+                fprintf(stderr, "ERROR: Cannot load Q-table (or its action count differs from -rl-actions): %s\n",
+                        (const char*)rlInput);
                 return 1;
             }
         }
@@ -215,7 +221,8 @@ int main(int argc, char** argv)
                 "\"solve_cpu_seconds\":%.17g,\"rl_enabled\":%s,"
                 "\"total_reward\":%.17g,\"terminal_reward\":%.17g,"
                 "\"has_terminal_reward\":%s,"
-                "\"first_uip\":%llu,\"last_uip\":%llu}\n",
+                "\"first_uip\":%llu,\"last_uip\":%llu,"
+                "\"all_uip\":%llu,\"all_uip_removed\":%llu}\n",
                 status == l_True ? "SAT"
                     : status == l_False ? "UNSAT" : "INDETERMINATE",
                 (unsigned long long)S.conflicts,
@@ -228,7 +235,9 @@ int main(int argc, char** argv)
                 e.terminal_reward,
                 e.has_terminal_reward ? "true" : "false",
                 (unsigned long long)e.first_uip,
-                (unsigned long long)e.last_uip);
+                (unsigned long long)e.last_uip,
+                (unsigned long long)e.all_uip,
+                (unsigned long long)e.all_uip_removed);
 
             return true;
         };

@@ -33,10 +33,11 @@ std::size_t index(Action action)
 QAgent::QAgent(const AgentConfig& config)
     : config_(config),
     rng_(config.seed) {
-    if (!(config.alpha >= 0.0 && config.alpha <= 1.0) ||
+    if (config.actions < 2 || config.actions > static_cast<int>(ActionCount) ||
+        !(config.alpha >= 0.0 && config.alpha <= 1.0) ||
         !(config.gamma >= 0.0 && config.gamma < 1.0) ||
         !(config.epsilon >= 0.0 && config.epsilon <= 1.0)) {
-        throw std::invalid_argument("invalid alpha/gamma/epsilon!");
+        throw std::invalid_argument("invalid actions/alpha/gamma/epsilon!");
     }
 }
 
@@ -49,19 +50,19 @@ Action QAgent::selectAction(State state) {
 
         if (probability(rng_) < config_.epsilon) {
             std::uniform_int_distribution<int> randomAction(
-                0, static_cast<int>(ActionCount) - 1);
+                0, config_.actions - 1);
 
             return static_cast<Action>(randomAction(rng_));
         }
     }
 
     const auto& row = q_[s];
-    const double bestValue = *std::max_element(row.begin(), row.end());
+    const double bestValue = bestQ(row);
 
     std::array<std::size_t, ActionCount> ties{};
     std::size_t tieCount = 0;
 
-    for (std::size_t a = 0; a < ActionCount; ++a) {
+    for (std::size_t a = 0; a < static_cast<std::size_t>(config_.actions); ++a) {
         if (row[a] == bestValue) {
             ties[tieCount++] = a;
         }
@@ -93,14 +94,21 @@ void QAgent::update(State state, Action action, double reward, State nextState, 
     if (!terminal) {
         const auto& nextRow = q_[index(nextState)];
 
-        target += config_.gamma *
-            *std::max_element(nextRow.begin(), nextRow.end());
+        target += config_.gamma * bestQ(nextRow);
     }
     q_[s][a] += alpha * (target - q_[s][a]);
 }
 
 void QAgent::setTraining(bool training) {
     config_.training = training;
+}
+
+double QAgent::bestQ(const QRow& row) const {
+    return *std::max_element(row.begin(), row.begin() + config_.actions);
+}
+
+int QAgent::actions() const {
+    return config_.actions;
 }
 
 double QAgent::qValue(State state, Action action) const {
@@ -114,12 +122,12 @@ bool QAgent::save(const std::string& path) const {
         return false;
 
     file << "RL_SAT_QTABLE_V1 "
-         << StateCount << ' ' << ActionCount << '\n';
+         << StateCount << ' ' << config_.actions << '\n';
 
     file << std::setprecision(17);
 
     for (std::size_t s = 0; s < StateCount; ++s) {
-        for (std::size_t a = 0; a < ActionCount; ++a)
+        for (std::size_t a = 0; a < static_cast<std::size_t>(config_.actions); ++a)
             file << q_[s][a] << ' ' << updates_[s][a] << '\n';
     }
 
@@ -140,16 +148,20 @@ bool QAgent::load(const std::string& path) {
     if (!(file >> version >> states >> actions) ||
         version != "RL_SAT_QTABLE_V1" ||
         states != StateCount ||
-        actions != ActionCount)
+        actions < 2 || actions > ActionCount)
     {
         return false;
     }
+
+    // Training must keep the action set of the table; a frozen agent adopts it.
+    if (config_.training && actions != static_cast<std::size_t>(config_.actions))
+        return false;
 
     QTable loadedQ{};
     CountTable loadedUpdates{};
 
     for (std::size_t s = 0; s < StateCount; ++s) {
-        for (std::size_t a = 0; a < ActionCount; ++a) {
+        for (std::size_t a = 0; a < actions; ++a) {
             if (!(file >> loadedQ[s][a] >> loadedUpdates[s][a]) ||
                 !std::isfinite(loadedQ[s][a]))
             {
@@ -160,6 +172,7 @@ bool QAgent::load(const std::string& path) {
 
     q_ = loadedQ;
     updates_ = loadedUpdates;
+    config_.actions = static_cast<int>(actions);
     return true;
 }
 

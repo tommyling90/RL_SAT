@@ -1,0 +1,431 @@
+{
+  "created_utc": "2026-12-08T17:32:36.497685+00:00",
+  "config": {
+    "solver": "cmake-build-debug/minisat_core",
+    "instances": "benchmarks/test",
+    "tables": [
+      "results/train_seed42/qtable.txt"
+    ],
+    "out": "results/test",
+    "budget": 10000,
+    "depth": 10,
+    "lbd": 5,
+    "solver_seed": 42,
+    "order_seed": 42,
+    "trace": false
+  },
+  "python": "3.13.7 (main, Aug 14 2025, 11:12:11) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "git_commit": "c1dfd0ba5f88267c22aeeeab0f600ccb53c6b031",
+  "git_dirty": true,
+  "solver": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/cmake-build-debug/minisat_core",
+  "solver_sha256": "e1842bc5b6b32f5e1f544fe33eabe032c3fa19e5ed552022f5b07488f8f2fb13",
+  "instances": [
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0002.cnf",
+      "sha256": "8344e0bb4c4b6dd81b96943b1d52010fcb93fe692a1bb0c6ae5502d06ed09a4f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0005.cnf",
+      "sha256": "f922f6ee71727b9ee577f31ac29d1c22e5eec41a8c1794bd33e7c6430a110f0c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0008.cnf",
+      "sha256": "12d47ab7d22db45b90c448c3da77e4cb78cb5af14835028248ea4706ce90505d"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0011.cnf",
+      "sha256": "508ef8ed7f7ffdffc8cbde74685002152734e8bbab33c0dd85902d5f957640a2"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0014.cnf",
+      "sha256": "17c5b3bb35918dbc43f22b4c621f251f145e4796113d1257df25823a55260bc7"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0017.cnf",
+      "sha256": "49a39a2913ec42caa99cd572cbe3cd649ce8f0d716f3bae1d58d6e492ed77467"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0020.cnf",
+      "sha256": "7d05c81a2320ecbbb3915932bd48191b29ab033238946f3f5caf2896e3712e1e"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0023.cnf",
+      "sha256": "0ab0ebd10234d8d6f0f0e4535ce6d90a5139e0ddae5c2b0b194f97d0d8ef7d62"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0026.cnf",
+      "sha256": "e7dca2b7b00648a2e1883d982d629a2006d95c7d35a6a5b2247add78852915eb"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0029.cnf",
+      "sha256": "e0c2cc73fd34ed93f12e372dc4bb80ef30416d692ac62d5c34042f6d0c71a5dc"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0032.cnf",
+      "sha256": "20c676ab097371101e649715ab9c6e16b4a1727c37893be2af893ca23d5ce391"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0035.cnf",
+      "sha256": "bf4622efced21f37196fe4240aae87f713e322b552a98da619f8817400ef1ab0"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0038.cnf",
+      "sha256": "2462f7bd09affdbc6c7836614fcf02e2feb45743141aa1911e18600a229e250b"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0041.cnf",
+      "sha256": "d4f5e377171bf105355983312d008be38e8901c26a09defbbb377ce29b1e4633"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0044.cnf",
+      "sha256": "d13324b1d227b3018fe8e88ff8548e7768556a86bc5bbcb4f75356b628cce580"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0047.cnf",
+      "sha256": "44443c82d0cb4ab020313b0e151e892123f6417a601413bff81eb1b611813c3c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0050.cnf",
+      "sha256": "76c2a9eaa833b4f2ec4bcbea8875f3b80b25f888181590c4c9ff8e490ef38e2c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0053.cnf",
+      "sha256": "87d7f0c64d176542402237d2f1513b04d3fe71d443b9f2b77c87909e8cb1f39c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0056.cnf",
+      "sha256": "f86fa60f899bd22d2f8cc5a0b0ab5adc1c08d53d22db334001ecea024fe7e6fc"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0059.cnf",
+      "sha256": "5a3084879c52ebf33f14653f458c53486adc62a94aa25857c9b83fba5675f4b5"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0062.cnf",
+      "sha256": "b7121d2d15ef3c177670804b2bd0b3f5dc43166dccb0d34c73a897acb1bc10d5"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0065.cnf",
+      "sha256": "7b63b3d8d903c7e67044a430f9c39cb0203073097eb3abe477dac439cc075396"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0068.cnf",
+      "sha256": "85d3824268462981ffeb4d08df3f16d8e5d268e06ca9312ff71396f818f2b7ed"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0071.cnf",
+      "sha256": "7e0c3cfc9b09a2382f2be0976cfe07d1791e7410aaa1fefb695d2fcaf371775d"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0074.cnf",
+      "sha256": "aaa38c27c221c3dff506f6075aad21f2899cbab57ebbfb2cc5dafd1364984a24"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0077.cnf",
+      "sha256": "9f10ee9e29995d8cf2ffe23c62484802125af6d43cdb5ac4f72ec260780fc01e"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0080.cnf",
+      "sha256": "7a0b3c20a22869c8e8929fdb5d0a86e47dcc61749ed90bf86834bf8944c76f7e"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0083.cnf",
+      "sha256": "b99f8d307733ef41cc8e5aad3d104b3f3008f7e4c7e48911d87c67c4b06a7f13"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0086.cnf",
+      "sha256": "c1413f1eb9fb34f74fad8346fe175b90acc8b9cbd799aefef7ce9556e45b6158"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0089.cnf",
+      "sha256": "e00bfd4e5fc76d028a7f4bf3444c96841aa4e8eb94282219aecbe74308bff784"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0092.cnf",
+      "sha256": "e3101d7e1f8c66433ba9c28fc9c6ea9048f46a8823cbf20d080a8ccec76755d8"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0095.cnf",
+      "sha256": "afab6dbb079a19ed4dd38426dccee19fa6b0b10234b5f286a46d5df1f91a3e3c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n100_0098.cnf",
+      "sha256": "78a5bd484b0ca55470546b5b93959f041eb2093da07ee18cc33ed9844ffb605e"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0000.cnf",
+      "sha256": "442aa9f53f25d2b9b52338d53e4cee49e66bae5d6ed29b4a2e962fe8756b99a2"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0003.cnf",
+      "sha256": "3acae611be28bedd4f208cee3572792146c924b58ca5482a01ac8d718d917fe9"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0006.cnf",
+      "sha256": "c68fed989f82e01d988a707b730da2aa00dbb141dff8cb0b71ed33783992057c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0009.cnf",
+      "sha256": "c9660d88f3b2370e2cbae01bd87634b2a3a1e24029f822ab948dc361cc17157d"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0012.cnf",
+      "sha256": "c1cd144c3861dd9b58c05dfa78dbec6657c8b272fc7aca5bf11d20e3296bff3c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0015.cnf",
+      "sha256": "a3e51b403b62a3b00f330bf14ccf0ff061ba8e266c2006d68e7e064e4889a521"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0018.cnf",
+      "sha256": "9cf4bfc0566db5c28157622cda70135a4242ed143691f265ea9bdeaab6fe5fda"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0021.cnf",
+      "sha256": "d7c7c0aff620ba029e5db67614f67e8ceb1c293588e02d958d590d1c45e21a76"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0024.cnf",
+      "sha256": "6cabc03176f999c1ca0fa0c45deb5baad3262abc3e5e36d1d837124c54e3e914"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0027.cnf",
+      "sha256": "7f3e4daa0ebf77d9cb01c75408f8300debe638343e9be22c3cb69153efd6b1d2"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0030.cnf",
+      "sha256": "ac7658b32e9b125e3e15161dcf472f3a60028d3884019d8d3b58062fe649fdac"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0033.cnf",
+      "sha256": "9f2efec60ac2b9f9cb367f4c50754d1fa358751531bd9c481332bbaf5ffe9bd6"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0036.cnf",
+      "sha256": "cb7ff36046725c17ad2d465d7b7290e403cb663bca3cb75deeb466f9f3d0bfea"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0039.cnf",
+      "sha256": "cb88d2f9d0b20250fe5d90bb84c4d68b06e14ec3c5d44a2317e89cad2b609ebd"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0042.cnf",
+      "sha256": "b5fd1d578b3c460b8660167ebc0f077e4b05b4fcbf78be62ede5a8fca0448ee0"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0045.cnf",
+      "sha256": "b462fe7d469587e899f42e6a57121a9ffa2b3ebff57d4c8901c5ee8b8108b849"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0048.cnf",
+      "sha256": "efa360913d7dcad6a80bbe5b7fdcef0f0d25c9fcb963c7ddb4b4f0637ad11f4a"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0051.cnf",
+      "sha256": "e59cf2029f8f5ee2237d2e6269cb15fd717a93829bff8ca62bd2adbbc7bcda8f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0054.cnf",
+      "sha256": "30733fd12b9b5a06b865e0bc0fb4c92cb461b9048f6dd92dfa54fd8c3717f704"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0057.cnf",
+      "sha256": "f4a486b5c5a1dacaaf4b462cb605a870e53cf1b4879d06d6330e4c3bf2a51017"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0060.cnf",
+      "sha256": "d57d802eb3e6f2ada7c2afc264f8cb3177fd7aea291eb7af13cb8ccef3a1223f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0063.cnf",
+      "sha256": "ead52028173cfc11a04667a4ec0c34c263a21c3f8f5b285216c7f27cfa52e961"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0066.cnf",
+      "sha256": "6aac851c471945bc4cc4ff3d94a76f3066f0b6d33dc566da307a0b3c086c2bd2"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0069.cnf",
+      "sha256": "72fa9648e95cb1860dc64d25457e0fa49b638456baf4ee841310521ec5c3f29f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0072.cnf",
+      "sha256": "4f75e7f66428a7c614ce28b3ba347e5650901f2467b1ebd0a8b9e171621025b9"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0075.cnf",
+      "sha256": "b4d7b9831d05018a739e22a7a456a36eb1e2eac6bda9e8079ba1d3d360797f95"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0078.cnf",
+      "sha256": "63fd47ff7145278a744f94adf01cc83914a60e45a520bb3c6a9459deedca3cf6"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0081.cnf",
+      "sha256": "08d0276af571524a3d096698f0219b89c9af97300ffa830910566d73fccb3809"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0084.cnf",
+      "sha256": "ed696a2975a332d69847da8c07988ca0de385c3b54fdc123824de4f82e2ccf1f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0087.cnf",
+      "sha256": "5d828ba127ade2a16e1b4ca0c2ed1ce869e00d43eaeb06a63cab9e2f53e150af"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0090.cnf",
+      "sha256": "5141071eb52e0c42c2f1bb2f9afa78a31554af980cd16df2dfd19636b7d25ad3"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0093.cnf",
+      "sha256": "96b71722b517f8a8b31305179b2658b82139b3b1da3d3d1027ff5ce666e97064"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0096.cnf",
+      "sha256": "f4b3372eb7522b71aff3dd3fb84f87c9a61a4270942018f51cd2e5c284a77ff1"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n50_0099.cnf",
+      "sha256": "a65c89424f714c134e9ad0d798762a095153e4ee0f679c9570609a497e8131c9"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0001.cnf",
+      "sha256": "c07cd1647b83e9b094056f26a3cafe03be5ec0e41b265287f745a9dd01f92595"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0004.cnf",
+      "sha256": "afef5ee2e7ed6acc83037dedc4bac03e16e78b8c8f6ff4527c059343f5a41341"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0007.cnf",
+      "sha256": "ea7421e3c184b0135c165283e483a2f80f17d819ce24005781a4f6ba2a2d3eb1"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0010.cnf",
+      "sha256": "6b30336c64a581ddea3a872452355c982c57ccf7bee344f9c9766e705d29c386"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0013.cnf",
+      "sha256": "b559b090d839d54347350ef78421dc3768b90c1fc36945e22f407f2936ec9975"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0016.cnf",
+      "sha256": "65cbc32220db6a69d5599805a4c98ff0038de97828b803afd8e8fb666d7cc5d1"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0019.cnf",
+      "sha256": "66e54ce279dfb2c0160998db60bf123ee9ac166b3fe047afa9fbfeb67d2909d4"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0022.cnf",
+      "sha256": "9e9f4d9f6a14f65c4928a2a88412e46fb37216d642664d40ca9445d61b79898d"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0025.cnf",
+      "sha256": "8f3a4d0bbb1a32f5ad30339f33c069f11d0e1cd7c9c3e50a38fbcedd795a79cc"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0028.cnf",
+      "sha256": "537d80444586c3646ed7190a6b6d8ff179d8c1eaa84e10c8b1bf6aaefe24c317"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0031.cnf",
+      "sha256": "24513c483c9473551b996c778dbfffc5c0eed74e068f8006f1204b895bb53632"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0034.cnf",
+      "sha256": "8a4a50eff0298ac5ce4fa61a0394abf84be5421ddb02ef5d572f18de866f176a"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0037.cnf",
+      "sha256": "91ac5f2df7c09e8aa0b4e00cc94ed249b57204103052e62536d145311c44717c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0040.cnf",
+      "sha256": "5ca855015576a26a452c4402c39eed3aa3985549380843748aaa0293d806f039"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0043.cnf",
+      "sha256": "57eb6d72255969955fadcaf70f6496068c63b1c3a1b2ebb83bc9bbaff188bacb"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0046.cnf",
+      "sha256": "b559d13a517f836aa6b8e82e40ad2b7fc845ea57d2e00b13faaddec2c7035d08"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0049.cnf",
+      "sha256": "c64445339338e31353cd9ede18c5cacb2868461c2ba61b8cf50b17970ea5d5d5"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0052.cnf",
+      "sha256": "3017be9fe716c94d8cac80575fafa8b1865cec3b9b7cde087cecceedc8039a1d"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0055.cnf",
+      "sha256": "dafec2abeed6dbbd021ed0dcaa63bb6d4010c7c1ffb7a9acb91aa6881c735587"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0058.cnf",
+      "sha256": "5cad6c9be684f4e723612b745326524e9473f745c7039c95b8fc0e47e74b4d28"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0061.cnf",
+      "sha256": "57a3db88d39d2ce9f87eae859a891dcf1b81730d079774258d20af42f84f7c33"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0064.cnf",
+      "sha256": "5f131177d914c1f4868462cafbab85dabed0f0904f40020fc6e95e4c6c070d51"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0067.cnf",
+      "sha256": "710659d4c921be450c2081e64b4647d17037191d4170c9d634c647ff97743708"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0070.cnf",
+      "sha256": "7073f4b8e8f97552227310d95490524aa10e907f603a921b171838aee9aad6b5"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0073.cnf",
+      "sha256": "0eb729bcd79bac81ebf566d8e4257464d25400eaa1d9f7b7498a15420d2324cd"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0076.cnf",
+      "sha256": "a3c040fcd0ed8cb087ba25b8471979b6582ca05ad98098e7cc95b1f2f2aa667c"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0079.cnf",
+      "sha256": "add609e615975c086b545b35eeda30aefa65d5e8878c27706ded3c3e21df62ba"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0082.cnf",
+      "sha256": "d59e87741a2fe7bc3087c15452f87300a8d0be325709150bfd8352b5f81ea528"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0085.cnf",
+      "sha256": "f6a5952054ada66b515e1b7d33e4ba8d2fcbacb313aae18750afbb21a173bef4"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0088.cnf",
+      "sha256": "fc785aa9a5e1d72f1587b15ea54a505eb3cfd29c29296ccdc12cf7f26c14500a"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0091.cnf",
+      "sha256": "7d1af64413899f1f925f0a72cbd513dc57f1811d6258445cf2ce851dcbf8fb4f"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0094.cnf",
+      "sha256": "7c29a45306a53522ac816e10c1a95d0494ad19d2bd49d95b547de9a497729ffe"
+    },
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/benchmarks/test/random3sat_n75_0097.cnf",
+      "sha256": "c47cd2d5ea23447ed46bfe93b0464201fc34122c76bbd4bb98002eba8d334c74"
+    }
+  ],
+  "tables": [
+    {
+      "path": "/Users/Tommyling/Documents/OptComb/MiniSat_RL/results/train_seed42/qtable.txt",
+      "sha256": "6004421cfd8ce50929b95b2f7a8cbe14095b6175e12abf531e8576bc411ff51c"
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+{
+  "created_utc": "2026-12-11T02:12:02.164257+00:00",
+  "config": {
+    "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+    "instances": "/home/jukpo/RL_SAT/benchmarks_flat/train",
+    "out": "/home/jukpo/RL_SAT/results/study_flat/sweep/train/conflict_a0.01_g0.9_e0.1_d73_l22_p-10_A3/seed_3",
+    "table": null,
+    "epochs": 10,
+    "budget": 30000,
+    "seed": 3,
+    "solver_seed": 3,
+    "rnd_freq": 0.01,
+    "alpha": 0.01,
+    "reward": "conflict",
+    "actions": 3,
+    "depth": 73,
+    "lbd": 22,
+    "epsilon": 0.1,
+    "gamma": 0.9,
+    "penalty": -10.0,
+    "resume": false,
+    "trace": false
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "platform": "Linux-6.1.0-57-amd64-x86_64-with-glibc2.36",
+  "git_commit": "6c693abe2d3b50cff904baf0f1041ef42840f2f9",
+  "git_dirty": true,
+  "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+  "solver_sha256": "6713d14abc7bb834398b85ebd649423cc0e4658005f28bf3bffe22479107f93d",
+  "instances": [
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0000.cnf",
+      "sha256": "6803af7dc532f783a88d45763d002679c9271db1c28a676bdad8fc953a2126b0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0003.cnf",
+      "sha256": "c4f7a577f0f4dc2f13f099019598d93cc3b4d9176ba0cb67a82dfb5c57ac57d4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0006.cnf",
+      "sha256": "df8541e13a03576937e6ffd7f38d01b5f5d06de7cde79d57b634891aa9fdeab2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0009.cnf",
+      "sha256": "75ba6350b63a4f98146a94b2c790b74f595de5272d654610e3a804a8d7612d23"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0012.cnf",
+      "sha256": "12854d473f3616b5fd2740374c854ed1be5d17abc53ab934b4faf3936a17ddb7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0015.cnf",
+      "sha256": "f96900a3f49afbc09a7fe128a62636045d30c08ceb3a3cffcb1bb105381b748f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0018.cnf",
+      "sha256": "22e7c096d6e41428ba382ca3366d2f03dcb936da3d8a260081e4a4902a10e20c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0021.cnf",
+      "sha256": "9164ae937bef9268d66973ec2531d39742b54c72aa2d523cff1e12c1c5106acf"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0024.cnf",
+      "sha256": "d11dd3bad6121e61171a7ea6310b3edc9c8273ceece40a39b2e9a93336fd669b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0027.cnf",
+      "sha256": "af78b6d157b652fb167ea8312152862f14923c73a47298c1859b7ea0d39d4764"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0030.cnf",
+      "sha256": "dd4a3418a61180f391a88babb58a2c044d79c48fc6317e394d2296f080144303"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0033.cnf",
+      "sha256": "819db48c6c47250313496f7b0861cf49796e81e99a37a273f7514c4d88972bff"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0036.cnf",
+      "sha256": "3d28ce0894649a0272573ebd0a95ff8bc2f12e621d8d98d8a7988d4d77f09cbd"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0039.cnf",
+      "sha256": "b9bf1d7f24adbba1cce6359fe2439964451b279c62ae3739c7e35561308aef2c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0042.cnf",
+      "sha256": "2cf5f9050aea7cb7bcf8edf9838df442ae43d6d8c05643bf40925471a3f1aa2a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0045.cnf",
+      "sha256": "3088d95d367257a289a688626865e53e19bd5dfae22ac3ed8d42a2e1d9df2001"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0048.cnf",
+      "sha256": "1941108bb558e64a56082b3131f26d910cb4dd4f03a3d363b4d13022fd25b2d5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0051.cnf",
+      "sha256": "4c1b80176633a4841b776b46b0165838dbf173757318d3c890508db9cc90bc1e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0054.cnf",
+      "sha256": "28b8611e0f5e97e5321ab052d42f5f491b69233b0e33702f5124ddcf939ca424"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0057.cnf",
+      "sha256": "17d90ff7a62ded123846304c9f48a08390b207f47588a60b9ef77286446cbd35"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0060.cnf",
+      "sha256": "b3d0d4e6924fc866c399c8d7595f56735c5e958ad75ffbb3d4ddd467bbf80839"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0063.cnf",
+      "sha256": "5f7fbe2f1b889a613354f43ba1fd0f4b8f727a981d80124dc205a9caae88642a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0066.cnf",
+      "sha256": "2762d8325bc656e60fb8f9ab1586a758fb5446c8a872cc9d310f5dfd0eb729ef"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0069.cnf",
+      "sha256": "3f2d28b3da695c15dc616601d2583cfd205677e0efe6cc7ede40c3430c57e0c7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0072.cnf",
+      "sha256": "133cac6bd030a15bd4b52e679b2a3f2ce1d29ba28081acae2c2ac4eb8046c7d1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0075.cnf",
+      "sha256": "6505260ef8eff3df6ea324698e2e3de4a6665ef5c622ad9d220edcb42829f394"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0078.cnf",
+      "sha256": "c8a9dce43557ebe10bee9f1059289c892291a40db6c27b61b6e457bd8fbbc8e5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0081.cnf",
+      "sha256": "ade7dda6aeb44ca55ca8d20bfcf06f0ddac59e4cdd40a118282797110de7940f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0084.cnf",
+      "sha256": "2b889f39370f5d446e5b00edb3280c5f5447b8de540171bcf683506e8fe1372c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0087.cnf",
+      "sha256": "dafa9f89a82ee619c421d61fd65557360c4ffd9c4098affe2afa42edb79c641e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0090.cnf",
+      "sha256": "824cd20f91761df996e99e336a77d67d483e598bc1174a954bcfcf0769baca21"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0093.cnf",
+      "sha256": "349a7aa4791fa442913758cc2c2fa8ace6ec5cfe364b004c3c3291ba0c14fdaa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0096.cnf",
+      "sha256": "db889ecb90bc542e5b9103dfde198d358a2a72e6b17e5522293320752df89b9f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0099.cnf",
+      "sha256": "598878788d9b23cae50f9823987d5cb3b8640d5236a59956384b01f6d6b4cd7f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0102.cnf",
+      "sha256": "ff86e32915205983b309ffc753b97902b163ad49b67c6de27ec23fca0c5f7a4a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0105.cnf",
+      "sha256": "a904dce106c04b7fb1eae849027ccc716a0d0ccf4332400ad5d17b89d9ac2e3b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0108.cnf",
+      "sha256": "a7953e7b470e8fb2de8e28c261b54606aecc719f9938c19e2b71ea6f12b87deb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0111.cnf",
+      "sha256": "d8bf2fdb804be6d4378ef8bab92919a61bb610761ed30a2c45a98adaeedb68a4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0114.cnf",
+      "sha256": "d8ae8c8a56a7944fbc447c6fb4f691bf89c116ea86f05ccbdd7b62136982cb04"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0117.cnf",
+      "sha256": "ff4cde25a2f2fa8488f77cd4e147df4f18c924b73272fd711b050bd64715dc47"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0120.cnf",
+      "sha256": "a9478f330356a4827487ddb1fdf7d303ed086d6b4ce4f8843c9535ddbaeb20f8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0123.cnf",
+      "sha256": "03d7d83700a78c4b7b722aadb2bbe83687b9d274a5ab9a90e170a9227f793c50"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0126.cnf",
+      "sha256": "03aa1c7e81029457b753c4d0a584ca35f7947838d11763a03bedd22f373a0f71"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0129.cnf",
+      "sha256": "dbee02aba78406a20a6134918df22e5f35cbae04b74d26e630bfbc8c4dac8c22"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0132.cnf",
+      "sha256": "6b42ee7a3d71eb52a25842fb1fbffef1556843070465453db2f1b6ece6902e70"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0135.cnf",
+      "sha256": "1589615aa30f999dbf2c3d5ad942fc130e3be578a97b3692d719d4bceafbd69b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0138.cnf",
+      "sha256": "79f14e71ec351a94d625f88da9d6351e0e4117989b430da6cdeef8f12c38acfb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0141.cnf",
+      "sha256": "0892128b3b54eb87077091b8e10896b85522651bceff4e7861b7d74c597c5aa4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0144.cnf",
+      "sha256": "12e6187882def160654bc23a10021540e251a69e939af6617920c77db66ceae3"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0147.cnf",
+      "sha256": "eefc5d64858d2b62abc84b485daf26fa46e99de5bc36086be03480e97738ac25"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0150.cnf",
+      "sha256": "d9a0c09ed8f0f8c7a351e682604f39790848c6fbfdae2557333ab93b65ba403d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0153.cnf",
+      "sha256": "5643cdabc80515365909fb74e57b75da8c61c3fccb1a09026d9d350f2ea4c90a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0156.cnf",
+      "sha256": "1222b4fad6a345b49f879ad944ad006f42521babfa778429da244fd28bf27d0a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0159.cnf",
+      "sha256": "7df1b168f16e7d7c126be1d5829526e77c97cb136f095e92fb700d81122f8451"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0162.cnf",
+      "sha256": "b003a133820a91a959dc94f6bb79866a85e9b02831f5d40459a58c0fc7582bd0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0165.cnf",
+      "sha256": "3ca91b92e4fba6300bea0a65bb8d23e1618a0527bb46a8518150aa36b9fbd727"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0168.cnf",
+      "sha256": "109930fcc7da6631d479d2cd83fd15d3b3caa8e796ffd60c3c0923fdcb222bef"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0171.cnf",
+      "sha256": "b2ae53dfca092d238ca17177995e6690a1031ef530e7f5f491b5e9a32707b7b0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0174.cnf",
+      "sha256": "71ead0e1ae06a744673dbbfd94ffb0136c61a4126c8661d238b4ebf331bfb15a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0177.cnf",
+      "sha256": "a9967de4ae1bc4d8cfcf19b4ad96c4d5b41668feba1f4efdcd721abdd2f0d478"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0180.cnf",
+      "sha256": "d97aaa5b26d9b11808c9e091e271588aa11fe5a68e0aa273f07e595e5d79249e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0183.cnf",
+      "sha256": "bcfd8be9d7aa7c5f66434801c06bd5b634e283325e4fa3f7d36fbca17e0ca679"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0186.cnf",
+      "sha256": "0eda215f88270a76d1cae0011b9779dddd5d0489fbea592e8e34355547e8c02c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0189.cnf",
+      "sha256": "1507ab2fcc279979f447b8f2099ee057848c86c8d6ca9345e04cfdb0209e24c6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0192.cnf",
+      "sha256": "1a2bed14bd8e72c76f583c93f21748a0919883df3ef68afc48725c74852a460a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0195.cnf",
+      "sha256": "32521b5b214b327aa8cee1af9ee8caa8cb1c1305a5fa7998cfb35f72e4e6b3a1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0198.cnf",
+      "sha256": "cda65871cae4620dbc280a34aca9b6ab3ceeae7a08cbe655f74e3cf763687d2b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0201.cnf",
+      "sha256": "30e9dd25c1046500fa989647ba30a47b96f89d6f6b836d618632925afe34dfe6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0204.cnf",
+      "sha256": "ae1e35cc29a054e73be72cc54ed62729149f7435a30a4406edcd0180e75b40d6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat300_718_k3_0207.cnf",
+      "sha256": "874d4676f62121e5bf7971ceb0618aa85266a2d834b649a5cde69e89b379ba6e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0001.cnf",
+      "sha256": "a7987f07032d09ccc01579eb2b9a5c1e2bdb1260070f9749e0f95cef3d61284e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0004.cnf",
+      "sha256": "5ec89caf0ae53b9b64b28f85dfa0faa53e34ddff6f7c2895d2b3ad9f6463ad10"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0007.cnf",
+      "sha256": "6100e25a6b981ecb1c5ee43dda09b16bf7e45450809ecaae991ade0fee54b49e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0010.cnf",
+      "sha256": "ab76663b800350a5a9f65ab3dedc7193a27da43d6a4f4e1c46f9f314a6b19d97"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0013.cnf",
+      "sha256": "9265c40b8fb5dc6d2f5240697054d91d3d1367176142e2d174ac44189a9caa29"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0016.cnf",
+      "sha256": "58f29d980c6bbf47a02e1000193726d4e523463507b44fc7b17ec192945f55c7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0019.cnf",
+      "sha256": "9a6b6bcaed23122ea32aa61da85f7f6f9874ed9690fa2fa9d52a773921ca5ede"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0022.cnf",
+      "sha256": "f8a00419b5877158299d6cc38119edbe9cebf3cd0a32516ffc85624eff36896a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0025.cnf",
+      "sha256": "353e3c95512142a116443c49bf204a8edc07d757703d3da106e4fc9d227035a8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0028.cnf",
+      "sha256": "f588f1e4518deba6ebb48dec849d76f33488db0287c2476d9a03151a6bd4ceb8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0031.cnf",
+      "sha256": "4aa771ef4d2fbb7f2e54f167e8ed5e035cba26bae105ede713c2f49d9d4a078e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0034.cnf",
+      "sha256": "349e4b016e4d3389212d06cd97e268b85ec5c256f8e2e5bc9446d5a0fe497eee"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0037.cnf",
+      "sha256": "b57cf8cc783a727d1b4cbc97c9e23a77d2196a1251883aafa320394577b77db9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0040.cnf",
+      "sha256": "4307cc7678532f9aee05d47ab610176503b1cd41b7049d70127afa44021ffc9a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0043.cnf",
+      "sha256": "379760071c2358931a6ca7f6783d5536740f060df28ca1a35c7f23be4689ff70"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0046.cnf",
+      "sha256": "a7cafa93af69a84d858074e50fe787066a4d2d5672333c09aa5c76d0a1cb035f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0049.cnf",
+      "sha256": "7b869bfaa9e76cfa129e06b093352586978edff8ea4074accacf251e2050b77d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0052.cnf",
+      "sha256": "77cc81b50cc6f00d72e70f1374959711cbb732ba7ae710a8cecfb35355028d02"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0055.cnf",
+      "sha256": "f9f938f4a3ac5f93bfa31bff69089c80d6b4b5320b5a4267619359d739effde5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0058.cnf",
+      "sha256": "9ffef1082af45c6bbcf136de537f1532cb8787b1cf5e46cf2930e41106d63c27"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0061.cnf",
+      "sha256": "489a32d7ddade9991f0ba9b28694cb78c5461df98371ead151aff4dae4c51469"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0064.cnf",
+      "sha256": "31fbbd286d27557ac0a4969a5c69109cf1e9e8f59be8b48bb5b16a71cf1e5432"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0067.cnf",
+      "sha256": "1d6b2b4f5f601cb402df501cd1f0181f340309393f673097ae840098f8cecfae"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0070.cnf",
+      "sha256": "0ddb5977b22fb2baf4e20554e6a6a0fa6a26da906bea0bdcaf4cb846706aff94"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0073.cnf",
+      "sha256": "3af35be050eb838aaa64f52cbeaf7cc859e797066d83007e831daf92c76cac93"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0076.cnf",
+      "sha256": "bd58cbdf0dbdeadddba90246ffc6fb8357bf20efb560b0ccce349fa3657d126e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0079.cnf",
+      "sha256": "53196e9819cc1e0c072bfc7fbfdf83fe6c86a368752c57da7bcd4b4790c0ca06"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0082.cnf",
+      "sha256": "11c3fb5ee3752dec4fcc00e3d4ee1d59b058af258b4c8d023b119f5fc2b12546"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0085.cnf",
+      "sha256": "f6891a9dd3862ead4bbf98498462d2502e50d479afd971afe1a7e4660a763350"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0088.cnf",
+      "sha256": "3845f39b4eb5f51cea52130db40c2bec48300b8bedf5dec645642f6e66cfd579"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0091.cnf",
+      "sha256": "726d900b3a22899391225d55bc5921727017b612121561313ba3dbabc1dd00eb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0094.cnf",
+      "sha256": "d1728efb9b95050cc27028007264b401e678af68b7636b575c77f36f96218d93"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0097.cnf",
+      "sha256": "936ee0cf308f3503e99f2ba185a308ad461ca2ffaeccecdf7513323e02e8b2a4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0100.cnf",
+      "sha256": "7ea209d28b8e4787e11dd66bc5778d94942dbbe700075b666f07f171dc94cd3e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0103.cnf",
+      "sha256": "9faf2d4082cf25c618d57ddc47c7323e125db9d4d240414c7156fc7151b26966"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0106.cnf",
+      "sha256": "4ae9ef6e7be761e9c2676a19160575e203acf710e594fdc17975a6d04aded92b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0109.cnf",
+      "sha256": "cf950a9c94f67ca92c20ea459cc5d4086961594eb701d497ce93453775fd4f59"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0112.cnf",
+      "sha256": "7e319b21a1d09a0a1f0196b0a441c0c5604d8630b1875b1e1e5689ee826bab10"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0115.cnf",
+      "sha256": "f1aaefef7901491a2b43169da867d8aa22321122a328a8b074ababee6aee88fd"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0118.cnf",
+      "sha256": "3f5e544a61415b7338fb00a16e7bafdf503c5ccb99a21ff5f0b2566e4124f6f5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0121.cnf",
+      "sha256": "76e42aa9c598633125374e84caf4090b2a61f40608a9a2363f11a5818c2c84fc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0124.cnf",
+      "sha256": "0a4841f1d662b1ebb440a1c7ff3714f9ca94a445d8f1dc3a4d7030c8602aeff5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0127.cnf",
+      "sha256": "1a5da0fac8a94263ef64c44c344c46cc208b480a436726b434b6a080932e6686"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0130.cnf",
+      "sha256": "28cd8eed42dea6eca252120572d1ca1774b853c6a4382bb245e061e9076645f9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0133.cnf",
+      "sha256": "31d6623528ded4eab8a7743e5c78228e0468d47b6bf19f2b5cb29c639f01a560"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0136.cnf",
+      "sha256": "bad213da71d191134773958beee6c1c7189d15bc598f39df648acd0f32f2505b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0139.cnf",
+      "sha256": "4c34dcc90bf4f862387f3188e853d17d8b89384185cbc26dbae426c5c4ffccb7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0142.cnf",
+      "sha256": "624b24dc64e1b75ac7293b8d243b6b239a89cec7960fdc9f40ce2a16f62bc3cf"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0145.cnf",
+      "sha256": "d05e42e3b8f994306b2c0631b0114df80c2d03a2f1a11285efbe13ca494d0959"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0148.cnf",
+      "sha256": "f95affcade2b4ba23021c317856a499270dd71bb7942126a2237b694a6556718"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0151.cnf",
+      "sha256": "22911fccfce5834d3e179d33dbbba535b545130f4bf84a51292dd54798cae61f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0154.cnf",
+      "sha256": "e0c01cdb0e5656d6ec292d19438e1211d52761a685c9186a233ce8151bab3a21"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0157.cnf",
+      "sha256": "65d572c1fecbeb2927922379e3d604cb31fbb64435bd64ea5af3808ee26e7891"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0160.cnf",
+      "sha256": "ec305dea276ebe9803d48a292dd3711173fdc1c4015b7849cebacf6ea67f6c47"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0163.cnf",
+      "sha256": "388162679fa276a808d178352e5be23d9220789004f830ea787baa1ea960eb2b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0166.cnf",
+      "sha256": "15a568953f72e6e96e3038927e85e0cd9a41ad7ccace35414e51631850be1dec"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0169.cnf",
+      "sha256": "599757abb96accb83968917f10093593a785f7db021bd8f38aa9157010f67fb8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0172.cnf",
+      "sha256": "a59e763b71bd3da015e0712dc0e3ad051f64f27151b11a195bda017d768e0295"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0175.cnf",
+      "sha256": "ebc577257f16ea35fc76943c26a0e6d9542c229ba646b0405626f88dc4f0f36a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0178.cnf",
+      "sha256": "2598f0ece7924a843aa92c7e8d85c52335ba21eb3106bf9c04eb20b579a1eb21"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0181.cnf",
+      "sha256": "3ab849a92efab0cbd85d10342c4b1dc23a7552c85f3b3a88a6fec0940caf9288"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0184.cnf",
+      "sha256": "c138ea3aaad9133ed11a6078aaa321aaf5ad4c3125f3487f7c66ce2c5b995f2c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0187.cnf",
+      "sha256": "ec1010ad5a1d92c6aa2176e2f2234007274701be66b61ad6ccb45817bf765e46"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0190.cnf",
+      "sha256": "b5b6e2de5f61b7c1b6274a517991805535896f5240a53992b28bfdbe0f7b6a00"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0193.cnf",
+      "sha256": "7ba12133cde1caec727bebc58f64f5d5f79c0cc5ff904d557ff15367fa9d72b4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0196.cnf",
+      "sha256": "8fe75beafffeaaac4f1bba5767923ff1786dbb61d973157c8905117fdb6aa39e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0199.cnf",
+      "sha256": "8d14f5b438a1da88fa9d6e6acd900efe82fe084d6414befd69d2f33988b03b59"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0202.cnf",
+      "sha256": "a12ff429ddde64a1b3988e5821f4dab06f6b6f54ae878302ba20b2be1d08f2b9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0205.cnf",
+      "sha256": "83a955b4bc6a878bb38a4aec2d65b034df3f355f532884db530b5adf2fe4102e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat351_841_k3_0208.cnf",
+      "sha256": "0d4053fee92841bcc7f7c459e5100888b520fec1cbbdbf169e933cbf5c1ee9b8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0002.cnf",
+      "sha256": "76f8a1a2f5715bb86bcbde6a0ab1944bcaa6c0b01c5633225e160db745e161ee"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0005.cnf",
+      "sha256": "afd65a05fc1bea1e9d9287f126e407accf3c74eee59904328aeb84b859404617"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0008.cnf",
+      "sha256": "e3af683704286938296ef2e44ab7ef08115e5d429dc59125b18b7e2c9d36cf36"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0011.cnf",
+      "sha256": "bfad118fe5697502c9cef1b4a04c83e5335356357b9e3cf66e467c2f52755a73"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0014.cnf",
+      "sha256": "103f1a43b8b0f326ca214087f60307b65b712bd7a707632579ab7d3cede91223"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0017.cnf",
+      "sha256": "5e90fb6deccf2d5554d19f014a36fb23dd609cc2e3e6c48be0a88d073d083a0b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0020.cnf",
+      "sha256": "b528289a81e11af93f83ad031b24e2b94358f1ce304ed337e6e37fa0a36e0e95"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0023.cnf",
+      "sha256": "2870912ef1e77a13742032b02559cb51afe14ae66c6f13127a3029c75a006122"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0026.cnf",
+      "sha256": "400f74fda8217f6282bddeef3fd0fce4ad5b22a87525734eaf156fec6afc44be"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0029.cnf",
+      "sha256": "d243723cc0e2ceb7716890b5a932a1b72731b9e4621b49d3042d62fc2ae51795"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0032.cnf",
+      "sha256": "8c75122df938412964db95494a41ce7a1a01e6f642ab760af6d3750b3884f4fc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0035.cnf",
+      "sha256": "87ac2c1af7e74132bf239e263c3605653b80b004d267f21feb554c62e78bc892"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0038.cnf",
+      "sha256": "fe9c8adffed0b86fb9dc9e5edcb66f5f0249149a34522e6668141b3452e976b5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0041.cnf",
+      "sha256": "73fff633eee9af7f695e2bda94052f10a9a25f029ffdcca5938f6b49043e5cbc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0044.cnf",
+      "sha256": "847297bc47719d1ad2a9ff502adebbc39366086e51dc92a168c7a8fa49c7cd13"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0047.cnf",
+      "sha256": "c71754d0008ed3d4695745b9e06ba84449602422386986899eb4d6bb54ce271c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0050.cnf",
+      "sha256": "3c7406b25ad090bd0959ff69038a14ec430fb93e75261da7bff2b3eb377ed5d7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0053.cnf",
+      "sha256": "759966039879ad791f7c563fff9d77338bbccccf032851a44b8f1e059385a8f6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0056.cnf",
+      "sha256": "d47623c9b0c6a8d644e661de157607168daebf5ef88ca97074d6259bb2128fbb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0059.cnf",
+      "sha256": "e68530eea5df6e454845be2be019c39e00b96a1d3c47caa78fea602853a53d34"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0062.cnf",
+      "sha256": "dba8f3a17b3f2d2e860cf7c2375f50f54227759ba62e3d20b0c97c4f8438a05b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0065.cnf",
+      "sha256": "97c200b4e7879a5cf691c93801c409b262496d04a45786504eb8baf4b60de8e2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0068.cnf",
+      "sha256": "6944f38c569ebe884454c1d97b91a519805625f5c8448b1ec19e92cb3b7a1f29"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0071.cnf",
+      "sha256": "c8d258bca65805fc31227db3458cdd00aa0e7177a3b7c477ec67bef922eabd3f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0074.cnf",
+      "sha256": "a3768fab8242ad1ff31af5b09261130877a7a9937e9293d47db97cde53ee03f0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0077.cnf",
+      "sha256": "dd68e27ef999c655cdf5083d9098dffaabe0c06cbf49880ab7c5cd5d5038f3f3"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0080.cnf",
+      "sha256": "ec8111ec8c862077ea25b731d3a0d8159058dbfdedca50378873cc878c58d523"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0083.cnf",
+      "sha256": "1417107a5443bf81e338738a701a26ed76a419d07e29f523d5b0dc613e75e569"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0086.cnf",
+      "sha256": "c6e268bdccfbb6943925e030b41b3a85f12beea12e42738b700cfed73813f8a8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0089.cnf",
+      "sha256": "573ec29f0d844542a8cbbfc57516eadb50b4d6cdd323c67446d486bc5b923000"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0092.cnf",
+      "sha256": "8b9bc92eb243a9e2f286eca6a0b10bfc25cca4b31cb6ce7d5d3f70ec1030ce00"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0095.cnf",
+      "sha256": "737f218a154d09006776090a3be3081d7e8d00f4f9f61507f50e4b52cd10c811"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0098.cnf",
+      "sha256": "ad60f820740b412640eae8c181b97ee469075cd6a855a1e7118d2a33ac4e6810"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0101.cnf",
+      "sha256": "bc882ac586a34b11af7e9e8d8f6cc05d3a24bea76076b74439d972238f13f0e8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0104.cnf",
+      "sha256": "8517a2b9aa8213f2952571e751207d140851aa66967cdc4a1fcbb84941b504d4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0107.cnf",
+      "sha256": "eda1dcc1b52afc2ed2eb6d617436127a1e955b893cc6e803cfe9f3b921be045e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0110.cnf",
+      "sha256": "97929cee1f750fd96a73ebb65df303849bf655791a670cb3bd22da5512834310"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0113.cnf",
+      "sha256": "0efa257570b8d2d99acd1d251b60345cbebb0f912728ecca3c4acfa6d06f6780"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0116.cnf",
+      "sha256": "0cedc3ca62f204fd6a9e5f06f4ebf90109810e35c2be881b785cbfd39a130138"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0119.cnf",
+      "sha256": "91c26a63af81c542fbc6b892060512c17106d3d11ce8f63e0885609dc5d608b2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0122.cnf",
+      "sha256": "f870e6441d8f3fedfb0046885e41450fc23850a8ada1e2b512502a1109aa43b0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0125.cnf",
+      "sha256": "85a0a865c9d61cd72050bd6abdbb9dbcb491142bbd466a31ec8874dec4f1025e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0128.cnf",
+      "sha256": "7ecb0adf841099a60d79113efcf1aef40aa297d237a86edb53460f5dd67eaf35"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0131.cnf",
+      "sha256": "085ce548066fd2f93d35d9315d2cb96be5b9106d46f60b2f7f00ee43416350d9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0134.cnf",
+      "sha256": "27c712ce022a299cb171157c2770009d1e2b37a1c1b2049228bbf236e140a1ea"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0137.cnf",
+      "sha256": "b29bf4d720deaceb3e16f0a23cae1d531ac41ce1b925d5da78eb944d626c6742"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0140.cnf",
+      "sha256": "3d0db614496f43c12eee14344e807980b840b94dd80bac665671db808ffb9f6a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0143.cnf",
+      "sha256": "fb0300cff16a416ca1e0a49c221c2cbdad30f16778ea258442dd9e14af62af05"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0146.cnf",
+      "sha256": "a2299c5fcb152cd129dd3abcdc83e8f6ff310b08ab2696920292d2406de37adf"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0149.cnf",
+      "sha256": "7b9b1f93f2793246cc03880a2d020dd99b5624c173cf18e81d41da7f33dc6416"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0152.cnf",
+      "sha256": "edc16c081163a4912dd4154189be0112fcbae1c754cd70f9d8a69d500ae3f8ba"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0155.cnf",
+      "sha256": "17145d5f99f6c09166bdd200341e8f46cc63264a22fa516172f84b04b491ccb1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0158.cnf",
+      "sha256": "1dfe9e99078d0ad1955336a558f67b7b05684df1548896fa209fca75775e1bff"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0161.cnf",
+      "sha256": "42563fa32efcac0b664df9827590aa3b2a5c4bb1f8bf53fb4cc3b23114ae2617"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0164.cnf",
+      "sha256": "ec299025487f7145e23f8b98f5ce2cf15c8afd19f9ccefc9ac05bb51155d90cc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0167.cnf",
+      "sha256": "e412b4d5a826b7277ae742a96f36fd17d25128ded9702171924bb712c5c623eb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0170.cnf",
+      "sha256": "ee94488867d091c9fc261ec3fff1aa1735902ceb6f700ffcb36099673fbf1004"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0173.cnf",
+      "sha256": "75574de140b34c80bfd03ba1b4ced65cee358271fbefd0c22192c9cbcba4d2fa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0176.cnf",
+      "sha256": "e75e0397620e09ce69f484f6252e291f46e83fa2316306c412e6ee2f182cca50"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0179.cnf",
+      "sha256": "1dbbf7515f7fea15c5073f65e09c307edd344da8b49abcbef12605ef3698d294"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0182.cnf",
+      "sha256": "163bd893a4a15ef566b200c52233d467a918640330ffe027f18b9347edc81b62"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0185.cnf",
+      "sha256": "82660323e500f56fce075330e2314207f811d430cc02366c8abbc0ba716b1db1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0188.cnf",
+      "sha256": "ca4678d1f9ec9f0d2828baecaaa22a602f3e5155ee0f00e4ad6eb5e6b875dfb2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0191.cnf",
+      "sha256": "fd8153b21a55a32a3f436a60eeb4101db919b75b7f385205c38d6159ebc66a31"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0194.cnf",
+      "sha256": "6632ec791d6a1841cee2a462c7bad45e47579f4e01333351e0c386e57dc7ac8c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0197.cnf",
+      "sha256": "aeb4e772e9e2297017c7e3021a2a33675f4dd288a0d098f6f75a044e4816df58"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0200.cnf",
+      "sha256": "788a14def03be7267560f02992ecb4ebf4da66ec9233a1e9019041dfa18ad4f8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0203.cnf",
+      "sha256": "b72a73ba6c7b06708cb40bef29373c5314d95598f441f6012e0564bc197c1833"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0206.cnf",
+      "sha256": "f9d4d133f0f6960a9e7ecb025de7afb942d9a80436c7939a42b80b5c1866053e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_flat/train/flat402_963_k3_0209.cnf",
+      "sha256": "d955bd29d98ca851579cfe6100439431af41a1657f78ddf211b7a895bfadcd80"
+    }
+  ],
+  "tables": []
+}

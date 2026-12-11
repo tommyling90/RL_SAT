@@ -1,0 +1,673 @@
+{
+  "created_utc": "2026-12-11T02:06:13.252375+00:00",
+  "config": {
+    "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+    "instances": "/home/jukpo/RL_SAT/benchmarks_hard/val",
+    "tables": [
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_00.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_01.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_02.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_03.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_04.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_05.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_06.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_07.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_08.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_09.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_10.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_11.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_12.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_13.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_14.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_15.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_16.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_17.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_18.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_19.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_20.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_21.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_22.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_23.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_24.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_25.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_26.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_27.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_28.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_29.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_30.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_31.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_32.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_33.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_34.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_35.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_36.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_37.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_38.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_39.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_40.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_41.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_42.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_43.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_44.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_45.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_46.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_47.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_48.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_49.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_50.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_51.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_52.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_53.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_54.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_55.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_56.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_57.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_58.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_59.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_60.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_61.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_62.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_63.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_64.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_65.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_66.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_67.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_68.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_69.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_70.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_71.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_72.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_73.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_74.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_75.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_76.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_77.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_78.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_79.txt",
+      "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_80.txt"
+    ],
+    "out": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2",
+    "budget": 30000,
+    "depth": 10,
+    "lbd": 7,
+    "solver_seed": 2,
+    "rnd_freq": 0.01,
+    "order_seed": 2,
+    "jobs": 16,
+    "trace": false
+  },
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "platform": "Linux-6.1.0-57-amd64-x86_64-with-glibc2.36",
+  "git_commit": "6c693abe2d3b50cff904baf0f1041ef42840f2f9",
+  "git_dirty": true,
+  "solver": "/home/jukpo/RL_SAT/cmake-build-release/minisat_core",
+  "solver_sha256": "6713d14abc7bb834398b85ebd649423cc0e4658005f28bf3bffe22479107f93d",
+  "instances": [
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0000.cnf",
+      "sha256": "7e316c66f6d8235dc70379cb5756a49306d4883159d9640d61ee8df23d0f2343"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0003.cnf",
+      "sha256": "64cb9c481472ee71c92e8d8c35198c29f58db0144add7ff05968aa6966c8b99e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0006.cnf",
+      "sha256": "fdfa84acdaa7ddefd767673f5254e7024e0f317d22574bed06b2359189f95d06"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0009.cnf",
+      "sha256": "f08bc7b12b932be67c13d512b36a9663e56461562f114778def8ada8b00e5e15"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0012.cnf",
+      "sha256": "8802b0b1bf1dbc584d78b0fb3d37fbbbc7cf36e8808b94e0bbfa768fc697eac0"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0015.cnf",
+      "sha256": "afac6ab210afddc7de02f4d5a20795fce81f8b322ed4ba6bbc6239d7a4b4e0d5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0018.cnf",
+      "sha256": "10ee9a282f278afbcca1537ee25bf0dbc81607e67d9a873e8a0ac59504ce5058"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0021.cnf",
+      "sha256": "8bab8348a65060c085b0a3055345c1b43c011a16f417c5fc8ca6a4ffe4bdc90f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0024.cnf",
+      "sha256": "927908a6e9dc724b83649c801fd0daaf5084246b7af5d6c0a2de7b86827a691a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0027.cnf",
+      "sha256": "5fd51d1d61bc679f8a51720e8e368a1619421626b6498b8375b01042f871b784"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0030.cnf",
+      "sha256": "d60905eb2d3cf4367b02c33c98048923343e59e88ab7da2d43281e485cc7c130"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0033.cnf",
+      "sha256": "553d461e627f0f1b29bac4ab3eec52efa3183300074975993322ab8986b47af6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0036.cnf",
+      "sha256": "0a84f12404d048f1eb54f556bfa2d7acd283285e04e53cf5a802600b37f7a917"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0039.cnf",
+      "sha256": "d0ce7ecac0b1658824872e8c1bcef3b7f848de16f71eacf40a58ffc44eb57cc9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0042.cnf",
+      "sha256": "05e7276fcd91738f6b31996a4054e19968d5028eb38c680324637b41cab57b1f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0045.cnf",
+      "sha256": "b71dd879947477ea041872c66fe4290e1ba40726bacdfb52a5d7b733fe67a28e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0048.cnf",
+      "sha256": "82bd7428500e101ca3b40b33692c0afef490c71053abfb3a657ebc717910cf40"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0051.cnf",
+      "sha256": "ab68a3ff9e74e673a909dea0e682e86fa4633fcfb00eee4f82d94204287e91f6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0054.cnf",
+      "sha256": "c7091c1780239910dc2c2df8ac17871e32d053cdb133baadc6fbdac2fedab8e3"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n150_0057.cnf",
+      "sha256": "f319f1df9b2e0d79d3d7ffc2e3ac925ef90f06dc7c7365388804b55eb10f088b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0001.cnf",
+      "sha256": "000189861a19886a4b2c2d9e900a578407263e9e4196089e8baadba8df5e0575"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0004.cnf",
+      "sha256": "5244a4f46d77612c279bef48284380054b11b626a98a5eb0fad89837adb1f262"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0007.cnf",
+      "sha256": "781482fd4a28499b74d210f142eddeb8f621fae81cf8bc6997939c845ab7441a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0010.cnf",
+      "sha256": "85a9082e344afe50e7b3fe5b8361a6382b882c277bd6cd76bb29da55d6ed7b71"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0013.cnf",
+      "sha256": "eae03893613d2fa57ff221af9b04e54f588bd9e0fb6608637353591cb2391761"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0016.cnf",
+      "sha256": "3ce883af5ba83e7e5640d1872ed966179964aa0f313ba2fcb695447d75251ef6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0019.cnf",
+      "sha256": "147e44d5cf9b871f283b1555b03d45873757a0868609fa1378210295b2b88b52"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0022.cnf",
+      "sha256": "0662fc53c0d35307d97b15e48943d3691960eeeaeebd92881c045a195195dbe7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0025.cnf",
+      "sha256": "d12a37333a7ca96239083f898a40765b8a7a31a0e76fc07894b8a14448598393"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0028.cnf",
+      "sha256": "99cf274e281c3a5b43f791e7e7f4a5e9c11d4bed2c59df9bf37c60556756d8f5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0031.cnf",
+      "sha256": "9b15d3584530d2831029c5eb17ba0c46d29d72f10e56597f8a0b15e012301279"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0034.cnf",
+      "sha256": "c8f50d0ee18e83c3cd1e1019ae91cc9a31cd240206574f051246356b103a12ab"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0037.cnf",
+      "sha256": "b966721944b4518dfafa7f5b6df32c42be60d0b642461b2a76bf63220315f116"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0040.cnf",
+      "sha256": "2b4eede732160fc767ad9a8f6091014bbe9394f262415b53e2ca6c17158a220e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0043.cnf",
+      "sha256": "09bd85f7e3aa3ee16b8b9006b70ecb16bbe2a29e57d38ce3e466d2efb267cb1d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0046.cnf",
+      "sha256": "2fd5ef5200a1cbd57894d28beb2fec4b86646eba283d423a8e0b6f055dbca0db"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0049.cnf",
+      "sha256": "bf49e8b4ed5442fc67717a36d5c109092620d0efe9eb6c2dca74fc0a920e7cb5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0052.cnf",
+      "sha256": "dc052f56a262b41a9dc8c62f026bf0c9f521ab1d14eb826c315e99b7b96ecbb5"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0055.cnf",
+      "sha256": "2c443b2ed62e33de80a87e265250a307b02b957e54c861b1c6ddae1285e29613"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n175_0058.cnf",
+      "sha256": "b727461eb75c21db708ef73f47fbe678c9c20d550424e0116935ba90a0ad89b4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0002.cnf",
+      "sha256": "29955d0da6b2c3b7863464b36b9d2a05e0f49aa6a446f9b96d549b12a1b3807d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0005.cnf",
+      "sha256": "f7df429e6725b2d08bc11e5ddcce06d80df2577a83e14be5332e5d3e6cb98fd6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0008.cnf",
+      "sha256": "69ecfa4b461e238b44521383c86e1c5d458ed5d9d2a5823417e33a63a4d51cea"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0011.cnf",
+      "sha256": "87504354608a56ec05ee9716906ce2215c49709149232b02660a7d41f866d6a1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0014.cnf",
+      "sha256": "94363973927e6a780524e61314b5df89428b4b7c1d7cbe70562e6a3e850b8602"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0017.cnf",
+      "sha256": "610364a1567508ec3ecd359efb7185ff077133fbeac42d15c5164d3e6f51fbbc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0020.cnf",
+      "sha256": "5f6d842f3cee23b04ed733ade5688d24048d3cb8293062da990f775bdb3ebffa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0023.cnf",
+      "sha256": "9dc2bef2c4daf8dd7e5e356b7e2a7c6dbf37102681d44eebd4d6ab2a80f75f46"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0026.cnf",
+      "sha256": "d27c187fffb203595ab7d0d6bc80a39d9280e82c772bf45d2f1b37b9da8aa19c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0029.cnf",
+      "sha256": "7ca316a7e895359cf763f2f47bcf5dd1be009d0eba78a0f887ec689b0479f984"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0032.cnf",
+      "sha256": "477e3a00f691faf034eb1946e500d01aba79251accc7d9bd56b48b6d4a752bca"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0035.cnf",
+      "sha256": "03fedacfa443862d4b24b7c98ed08fedafe1ef2dadd3bcc3f37e7cac9e41d237"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0038.cnf",
+      "sha256": "c83067cc155cf83ea05cd2a6d0d89e29b6d926fd5d5ce5393766da9b107884e2"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0041.cnf",
+      "sha256": "793bf1d1cc3253d5b5054c2d0de6348d22ff33654b20ee87b98dea1793d4a22b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0044.cnf",
+      "sha256": "5c345a184e18601e29903cc635be7560504d74c2f92326c5516c2d99a666c7ee"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0047.cnf",
+      "sha256": "3e28ff7958bdbbfb29df24c4e806c64a6adf4e5b8931a97b522decdd8540bb60"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0050.cnf",
+      "sha256": "f7771cfe1f97f4cb5a02b9a92d6d73f0a51376bd80e32efa2072adb02eed310f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0053.cnf",
+      "sha256": "9362c44c179aa88c0422abba115542bfb75ffb89591e401d0744cd85ee34cb19"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0056.cnf",
+      "sha256": "dc4e9c1cfb72426b6df8e2699852929f2088c915587811219dd777c6120ec8ab"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/benchmarks_hard/val/random3sat_n200_0059.cnf",
+      "sha256": "c7ca63eb27d7a9abce76f90add6d4ea3d13df9da9e3eced4cd86551bb5f7b3a4"
+    }
+  ],
+  "tables": [
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_00.txt",
+      "sha256": "446da4f644ce6239fdaa02af69100168c4474755de83c95b44a7ff097d07465d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_01.txt",
+      "sha256": "934d8704125c04b6578a0b04652e70d21d7c39227aeeadeea43fa0ae6ed705df"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_02.txt",
+      "sha256": "3610ebe15c30919ed35b676cb2a5c32eadc9819425e4ea73a5f368e45c09e2bf"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_03.txt",
+      "sha256": "a58c2c9ad5fe8f080023fd914229d985ef7a1804b62f08e76718e6221d524f19"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_04.txt",
+      "sha256": "f6e384d8817f30b12d3326e7ad6d4b46a42255002e00cb48dfa137f239ed9a00"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_05.txt",
+      "sha256": "b4f29dd058efbd4f55e4f1c11dffc6a4c67d564f4fe3ad2db99682978afe0196"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_06.txt",
+      "sha256": "bbee15985d0a74df3aa3d2fe94dc403c76013d6ffd25d81cd24e1e778ef626cb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_07.txt",
+      "sha256": "c6b9bd51277c698a9bb923d874cba2dc632d882d9552c130e7dc3848a81d222f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_08.txt",
+      "sha256": "0359d850802a8557b68299592a2ed753bd18522c53024ecbdf6353f711884d36"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_09.txt",
+      "sha256": "e12d8cb664912c725889bac1f7deddf0857771091e89b284db4cf68e686dde34"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_10.txt",
+      "sha256": "3c80ac95642cd9649b8085281f85e17cdebea41e092e2385ec93b07db8c16195"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_11.txt",
+      "sha256": "b04a886b55d7e933aaf3f47dd60a7b16182c99e19bd7e1c13eeb746944003805"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_12.txt",
+      "sha256": "8a442e613e034fb35365c55f8948c596219413bfb4823597e83881a3f54a79e7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_13.txt",
+      "sha256": "9a2b1cbcd1c13af1b2466cf43caff3f579f15eae80101dd5a3a499157e1c4b17"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_14.txt",
+      "sha256": "621cce9093d74ba3440600d53c32ea54223838da11389e1a85c5b5a86b8564c9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_15.txt",
+      "sha256": "fa724eb1ded249954b4a522b70a21c7ea627d8764f311655da7bc265f92ba847"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_16.txt",
+      "sha256": "979639b881c4b3d309d59350fe665d05a850d585bf089a823a4a2a6bfddd2fd8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_17.txt",
+      "sha256": "b6c8a872dd1bab6cfa620e8d185b78605615c58ed09c861011f52f446ce6a3f7"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_18.txt",
+      "sha256": "4096ae7c8896d2b6ed0c805e48efa07062f32078b2b43fb928ce981e47d3d01b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_19.txt",
+      "sha256": "d08c4072d60b3f6f8ef2b6bacf0d21e67b91da9dfbdbad32ab638bc326cbe585"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_20.txt",
+      "sha256": "dd901e34c70ca8dd750692a85052b5b461195e3fbc36fe43db082ccfdd652b6d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_21.txt",
+      "sha256": "aad430c19bcd8659c21ba4289bd71f5bf0ae9473a47a653de195101dfad1a71b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_22.txt",
+      "sha256": "58866b30b2c95c4707160cf6db1a1b8d5fac448522a1aea1bf27ceefa3106271"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_23.txt",
+      "sha256": "0ecc053b995e4a8709c96e41298f087f46ba150678346b9a8d984e2a8728a5ba"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_24.txt",
+      "sha256": "98074b20add05e71893d96cbb58c3f63cdb72af6994398b51a6e65d9e2172292"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_25.txt",
+      "sha256": "9c9ecbbe6040b699a87f1b73e221ca209b2f265157fdd59faced197287af1c16"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_26.txt",
+      "sha256": "16686eb4943c971bbdd6cda5c83946fb27fe5e98718864a672deffe3b704d1b6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_27.txt",
+      "sha256": "25f18198162dde17268ca6e7eb5d4aeda1ce0ba652af9708358ba371096b16ca"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_28.txt",
+      "sha256": "6fe14532d2fb2a0d4de1ad8f9d6379aea820ef80e9617a857624311e5c947056"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_29.txt",
+      "sha256": "a5081019ced37461a395709f0f09fc4e7d4c4cf0803a54f9432046044ec65649"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_30.txt",
+      "sha256": "cddd98b17cf95c4d5d732ad7cc191fb1277e3e8d206610da0a2bbca1b34ebcbe"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_31.txt",
+      "sha256": "d8b22dec6b0e4b55c49f4fde08153d3195a77b9fd1b67ce124b5144430f9c883"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_32.txt",
+      "sha256": "43079560cab85f55d51f54ecd7eaa017b8c2190a939c19a64db46b7e347aad09"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_33.txt",
+      "sha256": "d86ea9c1841abfd8c3bf8280ba751fe7a078c52a12ad86b4809f5fac1532b45b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_34.txt",
+      "sha256": "17be8e73a970655a5aa4e620cc710d6f78f32be835d9fd0e108500a19a52f5a4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_35.txt",
+      "sha256": "bbbdfcc6d3224833fcb3367027556e3e630426253eb31e1402681e264135ec00"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_36.txt",
+      "sha256": "4ea45c96cfa0ad57d420442eb6c50ee79484990cb455813dae9f21858baa33ba"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_37.txt",
+      "sha256": "4a17cbdf7c6d80d03f515e4da39a788a69e71de45a1ee68658203909df2b5ef6"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_38.txt",
+      "sha256": "a32142870ceaa56620dd26ab461fbca453cddbf2e485dcb6f4d1aa335ddb608f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_39.txt",
+      "sha256": "369791404efd5f64a8e32904bc5d10129f8a250be6f53aae594501b4c9a23126"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_40.txt",
+      "sha256": "4ee14d845ceb0822ec1b592695219eb9875f16783e74b8f8cf86d02460dbd25e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_41.txt",
+      "sha256": "73567c555d89fb072ee6d107ab87655d2b74472c7d93050056ae30740f00be47"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_42.txt",
+      "sha256": "25c71490449c3dd85bd9faf7c916aa9561c276d1d4d2ce07aec2b0265eca453e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_43.txt",
+      "sha256": "424e1ad78a0abff18ab4e7524adf8d2778741acaa01adaca46c05863a15ab4b1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_44.txt",
+      "sha256": "7bec7769e07d73a24293b815a7caf54e9dfd02e47d26ec0e16c7d64495d8d5de"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_45.txt",
+      "sha256": "dbdef006a6d52c86919c8c1477621c5aa88cde9bdd727292b9f56c84da71b06f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_46.txt",
+      "sha256": "0e9030f4397c9acc503402611f0228b0d714f6111b785168424b52d3ce685045"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_47.txt",
+      "sha256": "3ec265454509d25c716f31a789249018ba4d40645d669012271b6742f283299b"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_48.txt",
+      "sha256": "3986a6735535d4f9159efce928f6568c681005b4f99e2820e51c6188823f3351"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_49.txt",
+      "sha256": "23a1bff8e768776013d4747f0a207437ff392d82a05b2879e778e3ea1c4de3be"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_50.txt",
+      "sha256": "855edbc722e3bb95aa663f97c4bdde664ebff958b66b84ee6a283845207e119c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_51.txt",
+      "sha256": "b51fa06f95f1ee6569c6a605282ffcc982c56717799b53056cea631e38f20b31"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_52.txt",
+      "sha256": "4fb6580ccf29cfd2ebf0fddf718e44e81818193f9227f7e9ce5fa82c9a293508"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_53.txt",
+      "sha256": "906cb3f0544eda4c7b2f70d01f7fa36ac59dcfbdec0b207ed15e59919e048c85"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_54.txt",
+      "sha256": "b5b603447d32866e0620e0cbdef7affd170a14c9904235ae3c741271253b01f4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_55.txt",
+      "sha256": "1ef14caaeb0cbda497322cd01e610f88fd581d2c8a69e7b360297647f3519980"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_56.txt",
+      "sha256": "4412af5638dd346cc13c4f8a7371708e59fcb834403012c062a7b70fafb0b888"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_57.txt",
+      "sha256": "38dfb8fb95a5fe3316cf152550c42f764b68ce190cba628a34c5a713de2469aa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_58.txt",
+      "sha256": "6991d39d989c19bf7d967aa05175282d75f8fbef88107d3d83f2e684d16e9f72"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_59.txt",
+      "sha256": "8b6e3baa161a9ba43d6a424c7da67871624c76ee9cb352d5781dbe9bc13a9ffa"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_60.txt",
+      "sha256": "66da771fe58aa0893e82770f1194b042593f5c0949cb82d55d409b40397d1c71"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_61.txt",
+      "sha256": "00a5abe3d8a46148ebc82b16c1878b61e3c5c575551653d3bcadcca7109050b4"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_62.txt",
+      "sha256": "0174ad9258482bbe8e3f636fec3b6d0daf964af971ec85423962e5a2e11c65f1"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_63.txt",
+      "sha256": "08dc288648aba9d6d7d430987faa870b07d32ac7c72caeba6ba21ee9732bf4f8"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_64.txt",
+      "sha256": "21bf9392245e4bdfe6c1f4d3b40c9d73f0e63b06bcf52b2260c1653ae2dffcc9"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_65.txt",
+      "sha256": "76e1ebd36c0f481585ce4ec9345f0ecb0db2c1a710b4eca320fa81a04b41c0ef"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_66.txt",
+      "sha256": "9103416988a537f42b4f270d1e43c59c5ae12b3a510fd7c89fafa689cfd54f1c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_67.txt",
+      "sha256": "940575e3facb8895a8ac0a4237d2ae917809ef2f9ce915cb4a2847397c713cd3"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_68.txt",
+      "sha256": "bf208a3c06261772411c5797e0fa867e8308132e26d8c5fedf6478e2e577462a"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_69.txt",
+      "sha256": "252497a020bb980c8285f9027356710bf727905b4fd3c8999396600b6e05372e"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_70.txt",
+      "sha256": "5b7c9b0d06d54172e9b18ace44931f5ae96d51c659be568df91096c3cfd36e1d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_71.txt",
+      "sha256": "cf78c58b319382b4f310cff3e94262120d8b1d31e33a903eb5144bf401deb38f"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_72.txt",
+      "sha256": "6b3df5c08f829f2a9aa563550ef997ab72ee967581d96b33695d08be3a40c400"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_73.txt",
+      "sha256": "cf9803c12fd2fce6c9fe31ee96c184c4fd1d8e88a3963bf102fd600c03e6771d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_74.txt",
+      "sha256": "2697e0a24097e2a71a4daaa01ad12e23bba02366fd0c58a034d8390a8c7af149"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_75.txt",
+      "sha256": "f5dace461ad46290cb86d29418d32add5a063b0b766c3b9ef9ef235150bca2eb"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_76.txt",
+      "sha256": "756982e37c72648661e81438c8427254cae940f9f7920f2e0bcfb40a881d65ed"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_77.txt",
+      "sha256": "361312c2cd889ca299cef54bcdd42a2ca84ad9f0efcdd13429b81b0010ecc61d"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_78.txt",
+      "sha256": "caa23db435dd6328332559a1b9b4942c808cc326d7edaf2c4d9f07c9ff2fdcdc"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_79.txt",
+      "sha256": "7442510cff27f286757be6a3ab82afd9389ee200d3be275b17d955287f03e45c"
+    },
+    {
+      "path": "/home/jukpo/RL_SAT/results/study_hard/policies/val/solver_seed_2_tables/policy_80.txt",
+      "sha256": "96924208162f601d32abeb26ae84f30f74a4402abb296473192f537855073a7f"
+    }
+  ]
+}
