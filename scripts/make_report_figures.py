@@ -209,6 +209,40 @@ fig.tight_layout()
 fig.savefig(OUT / 'sweep.png')
 plt.close(fig)
 
+# 7. Threshold grid (scripts/threshold_grid.py): best static policy per (depth, LBD) pair.
+GRIDS = {'grid_hard': '3-SAT aléatoire', 'grid_flat': 'Coloration (générée)'}
+if all((R / g / 'grid.csv').exists() for g in GRIDS):
+    fig, axs = plt.subplots(2, 2, figsize=(6.4, 5.0), layout='constrained')
+    norm = matplotlib.colors.TwoSlopeNorm(vmin=-15, vcenter=0, vmax=15)
+    for row, (g, name) in zip(axs, GRIDS.items()):
+        rows = [r for r in csv.DictReader(open(R / g / 'grid.csv')) if r['set'] == 'test']
+        depths = sorted({int(r['depth']) for r in rows})
+        lbds = sorted({int(r['lbd']) for r in rows})
+        cell = {(int(r['depth']), int(r['lbd'])): r for r in rows}
+        for ax, (title, value) in zip(row, [
+                ('validation', lambda r: 100 * (float(r['val_par2']) / float(r['val_all_uip']) - 1)),
+                ('test', lambda r: float(r['vs_all_pct']))]):
+            grid = [[value(cell[(d, l)]) for l in lbds] for d in depths]
+            im = ax.imshow(grid, cmap='RdBu_r', norm=norm, aspect='auto')
+            for i, d in enumerate(depths):
+                for j, l in enumerate(lbds):
+                    r = cell[(d, l)]
+                    star = '*' if title == 'test' and float(r['vs_all_p']) < 0.05 else ''
+                    ax.text(j, i, f"{r['policy']}\n{grid[i][j]:+.1f}{star}", ha='center',
+                            va='center', fontsize=7,
+                            color='white' if abs(grid[i][j]) > 9 else 'black')
+            ax.set_xticks(range(len(lbds)), lbds)
+            ax.set_yticks(range(len(depths)), depths)
+            if g == 'grid_flat':
+                ax.set_xlabel('seuil LBD')
+            if title == 'validation':
+                ax.set_ylabel('seuil profondeur')
+            ax.set_title(f'{name} — {title}', fontsize=8)
+    cb = fig.colorbar(im, ax=axs, shrink=0.7)
+    cb.set_label('PAR-2 vs all-UIP (%)')
+    fig.savefig(OUT / 'thresholds.png')
+    plt.close(fig)
+
 # Numbers for the text: CPU time per 1000 conflicts.
 for s, name in STUDIES.items():
     acc = defaultdict(lambda: [0.0, 0])

@@ -81,6 +81,23 @@ Les 81 politiques déterministes (une action fixe par état) couvrent tout ce qu
 
 **Sur flat, le classement est peu stable** (Spearman de 0.37). Le gain de 8 % d'ALFF n'est pas significatif. La meilleure politique sur `test` (FFLF, −15 %) fait même moins bien que First-UIP sur `val` (7 288 contre 6 703).
 
+## Sensibilité aux seuils de l'état
+
+Source : `grid_hard/report.md`, `grid_flat/report.md` (`scripts/threshold_grid.py`).
+
+Grille 3 × 3 formée des quartiles de la profondeur et du LBD (traces d'une politique aléatoire) : profondeur 7/9/11 et LBD 5/6/8 pour hard, profondeur 56/62/70 et LBD 11/19/31 pour flat. Pour chaque paire, la meilleure des 81 politiques sur `val` (5 graines) est évaluée sur `test`.
+
+| | Gain sur `val` vs all-UIP | Même politique sur `test` vs all-UIP |
+|---|---|---|
+| hard | −0.8 à −5.3 % (9 paires sur 9) | −1.0 à +3.8 %, aucun significatif |
+| flat | −0.1 à −13.7 % (9 paires sur 9) | −10.3 à +1.9 %, aucun significatif |
+
+- Le gain sur `val` ne prédit pas celui sur `test` (Spearman entre paires : −0.10 pour hard, 0.38 pour flat).
+- En choisissant aussi la paire sur `val` : +2.9 % (hard, 9/8, ALFA) et −0.2 % (flat, 56/31, FLAF) par rapport à all-UIP.
+- Sur SATLIB flat200, plusieurs politiques se réduisent à all-UIP partout (recherches moins profondes) ; aucune ne fait significativement mieux qu'all-UIP.
+
+**Le choix des seuils ne change pas la conclusion** : avec l'état (profondeur, LBD), aucune politique adaptative ne bat all-UIP partout.
+
 ## Conclusions
 
 1. **Le choix de la coupe a un effet réel et mesurable.** Last-UIP coûte de 19 à 33 % de conflits en plus sur les trois ensembles, de façon très significative. all-UIP fait un peu mieux que First-UIP sur le 3-SAT aléatoire (−3.4 %, à la limite de la significativité) et sur les instances SATLIB (−11 %, significatif). Sur les graphes générés, l'écart est nul. Ces résultats sont cohérents avec Feng & Bacchus (2020).

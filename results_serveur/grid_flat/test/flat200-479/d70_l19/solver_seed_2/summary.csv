@@ -1,0 +1,5 @@
+mode,table,instances,solved,solved_ratio,sat,unsat,indeterminate,mean_solve_wall_seconds,mean_solve_cpu_seconds,mean_solved_conflicts,par2_conflicts,paired_solved,ratio_instances,median_conflict_ratio,geomean_conflict_ratio,wins,losses,ties,wilcoxon_p,last_uip_fraction,all_uip_fraction,all_uip_removed_per_conflict
+first_uip,,100,100,1.0,100,0,0,0.00874605972,0.00837798,683.75,683.75,100,100,1.0,1.0,0,0,100,,0.0,0.0,0.0
+last_uip,,100,100,1.0,100,0,0,0.01055748838,0.01022462,775.58,775.58,100,100,1.0574603174603174,0.9229232786492928,51,49,0,0.6180896151591507,1.0,0.0,0.0
+all_uip,,100,100,1.0,100,0,0,0.00836959742,0.00791297,594.32,594.32,100,100,1.0985204233750747,1.1381047060897513,52,47,1,0.2465445407867084,0.0,1.0,0.854724727419572
+rl_001,/home/jukpo/RL_SAT/results/grid_flat/selected/d70_l19.txt,100,100,1.0,100,0,0,0.00778326343,0.00749421,594.32,594.32,100,100,1.0985204233750747,1.1381047060897513,52,47,1,0.2465445407867084,0.0,1.0,0.854724727419572
