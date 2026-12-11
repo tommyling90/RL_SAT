@@ -13,7 +13,36 @@ First-UIP, Last-UIP and (optionally) all-UIP reduction.
 
 SAT solving and Q-learning run in C++.
 Python scripts run batches of experiments and save results.
-Python 3 is required. The scripts use only Python's standard library.
+Python 3 is required. The scripts use only Python's standard library
+(except `make_report_figures.py`, which needs matplotlib).
+
+## Main results
+
+On the test sets (5 solver seeds, PAR-2 conflicts vs First-UIP):
+Last-UIP is clearly worse (+19 to +33 %), all-UIP slightly better (-3 % on
+random 3-SAT, -11 % on SATLIB flat200), and the learned RL policy never beats
+First-UIP (+6 % on random 3-SAT, significant). No static policy over the
+4 (depth, LBD) states beats all-UIP everywhere. Details and tables:
+`results_serveur/ANALYSE.md`; figures: `rapport/figures/`.
+
+## Quick start: reproduce the study
+
+```bash
+# 1. build (see Build)
+cmake -B cmake-build-release -DCMAKE_BUILD_TYPE=Release && cmake --build cmake-build-release -j
+# 2. run both studies (a few hours on 16 cores; resumable)
+python3 scripts/study.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_hard --out results/study_hard --budget 30000 --depth 10 --lbd 7 --jobs 16
+python3 scripts/study.py --solver cmake-build-release/minisat_core \
+  --bench benchmarks_flat --out results/study_flat --budget 30000 --depth 73 --lbd 22 \
+  --extra-test benchmarks_satlib/flat200-479 --jobs 16
+# 3. statistics and figures
+python3 scripts/paired_stats.py results
+python3 scripts/make_report_figures.py results figures
+```
+
+Each study writes `results/study_*/report.md`. On a server, run them inside
+`tmux` so they survive a disconnection.
 
 ## Build
 
@@ -28,6 +57,16 @@ cmake --build cmake-build-release -j
 With CMake >= 4, add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` to the first
 command (MiniSat's CMakeLists.txt declares an old minimum version).
 
+Without CMake, the same binary can be built directly:
+
+```bash
+mkdir -p cmake-build-release
+g++ -O3 -DNDEBUG -std=gnu++17 -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I. \
+  minisat/core/Main.cc minisat/core/Solver.cc minisat/utils/Options.cc \
+  minisat/utils/System.cc minisat/rl/QAgent.cpp -lz \
+  -o cmake-build-release/minisat_core
+```
+
 Use the Release build for experiments (the Debug build keeps assertions and
 is much slower). Rebuild after changing C++ files.
 
@@ -37,7 +76,7 @@ Run from the repository root:
 
 ```bash
 python3 scripts/train_rl.py \
-  --solver cmake-build-debug/minisat_core \
+  --solver cmake-build-release/minisat_core \
   --instances benchmarks/train \
   --out results/train_seed42 \
   --epochs 10 \
@@ -81,7 +120,7 @@ Compare First-UIP, Last-UIP, all-UIP and the frozen RL policies:
 
 ```bash
 python3 scripts/run_experiments.py \
-  --solver cmake-build-debug/minisat_core \
+  --solver cmake-build-release/minisat_core \
   --instances benchmarks/test \
   --tables results/train_seed42/qtable.txt \
   --out results/test_seed42 \
@@ -94,7 +133,7 @@ For tuning, use `benchmarks/val` instead of the final test set.
 - Several tables can be evaluated in one run (`rl_001`, `rl_002`, ... in the
   order given), e.g. the 5 seeds or all epoch checkpoints:
   `--tables results/train_seed*/qtable.txt`.
-- Without `--tables`, only the two baselines run (useful to check how hard a
+- Without `--tables`, only the three baselines (First-UIP, Last-UIP, all-UIP) run (useful to check how hard a
   new benchmark is).
 - `--depth`/`--lbd` must match the training run (checked automatically).
 - `--jobs N` runs N solvers in parallel; keep `--jobs 1` when comparing times.
@@ -136,6 +175,38 @@ gave the most unstable policies.
 Use `--dry-run` to print the commands first. Then train the chosen
 configuration with 5 new seeds and evaluate the 5 final tables on
 `benchmarks/test` in one `run_experiments.py` call.
+
+## Harder instances (`benchmarks_hard`)
+
+The instances in `benchmarks/` are solved in ~200 conflicts, so every policy
+solves 100 % and times are noise. `benchmarks_hard/` was generated with:
+
+```bash
+python3 scripts/generate_cnf.py --out benchmarks_hard \
+  --train 210 --val 60 --test 120 --variables 150 175 200 --ratio 4.3 --seed 2026
+```
+
+Use them with `--budget 30000`. Baselines with that budget:
+
+| set | policy | solved | PAR-2 conflicts | geomean ratio vs First-UIP |
+|---|---|---|---|---|
+| val | First-UIP | 90 % | 13 299 | 1 |
+| val | Last-UIP | 78 % | 19 501 | 0.71 |
+| val | all-UIP | 92 % | 12 503 | 1.04 |
+| test | First-UIP | 85 % | 14 802 | 1 |
+| test | Last-UIP | 78 % | 19 355 | 0.69 |
+| test | all-UIP | 86 % | 14 809 | 0.91 |
+
+These are single deterministic runs (`--rnd-freq 0`). With `--rnd-freq 0.01`
+and 5 solver seeds, the geomean ratio of all-UIP is 1.08-1.09 on both sets
+(PAR-2 about -3 %), i.e. the sign of a single run is not reliable.
+
+Median decision level / learnt LBD on these instances (random policy): 10 / 7,
+hence `--depth 10 --lbd 7`. Size 225+ becomes much harder (median > 100k
+conflicts).
+
+For timing comparisons, build Release and use
+`cmake-build-release/minisat_core`. Leave `--trace` disabled.
 
 ## Structured instances (`benchmarks_flat`, `benchmarks_satlib`)
 
@@ -235,38 +306,6 @@ python3 scripts/make_report_figures.py results_serveur figures   # report figure
 The server results are in `results_serveur/` (per-episode CSVs are not committed) and
 their analysis in `results_serveur/ANALYSE.md`.
 
-## Harder instances (`benchmarks_hard`)
-
-The instances in `benchmarks/` are solved in ~200 conflicts, so every policy
-solves 100 % and times are noise. `benchmarks_hard/` was generated with:
-
-```bash
-python3 scripts/generate_cnf.py --out benchmarks_hard \
-  --train 210 --val 60 --test 120 --variables 150 175 200 --ratio 4.3 --seed 2026
-```
-
-Use them with `--budget 30000`. Baselines with that budget:
-
-| set | policy | solved | PAR-2 conflicts | geomean ratio vs First-UIP |
-|---|---|---|---|---|
-| val | First-UIP | 90 % | 13 299 | 1 |
-| val | Last-UIP | 78 % | 19 501 | 0.71 |
-| val | all-UIP | 92 % | 12 503 | 1.04 |
-| test | First-UIP | 85 % | 14 802 | 1 |
-| test | Last-UIP | 78 % | 19 355 | 0.69 |
-| test | all-UIP | 86 % | 14 809 | 0.91 |
-
-These are single deterministic runs (`--rnd-freq 0`). With `--rnd-freq 0.01`
-and 5 solver seeds, the geomean ratio of all-UIP is 1.08-1.09 on both sets
-(PAR-2 about -3 %), i.e. the sign of a single run is not reliable.
-
-Median decision level / learnt LBD on these instances (random policy): 10 / 7,
-hence `--depth 10 --lbd 7`. Size 225+ becomes much harder (median > 100k
-conflicts).
-
-For timing comparisons, build Release and use
-`cmake-build-release/minisat_core`. Leave `--trace` disabled.
-
 ## Results
 
 Results are saved in the directory specified by `--out`.
@@ -323,7 +362,9 @@ LBD of the previous learnt clause (`previous_lbd`), not the current one.
 | `scripts/experiment_io.py` | Shared experiment logging |
 | `scripts/sweep.py` | Hyperparameter sweep on the validation set |
 | `scripts/analyze.py` | Learning curves, Q-table and test summaries |
-| `scripts/all_policies.py` | Evaluate the 16 deterministic policies |
+| `scripts/all_policies.py` | Evaluate the 16 (or 81) deterministic policies |
+| `scripts/paired_stats.py` | Paired tests and bootstrap CIs on study results |
+| `scripts/make_report_figures.py` | Report figures (needs matplotlib) |
 | `scripts/generate_cnf.py` | Random 3-SAT dataset generator |
 | `scripts/generate_flat_gcp.py` | Flat graph colouring dataset generator |
 | `scripts/study.py` | Full study pipeline on one benchmark |
@@ -332,6 +373,8 @@ LBD of the previous learnt clause (`previous_lbd`), not the current one.
 | `benchmarks_flat/` | Flat graph colouring train/val/test (300-402 vertices) |
 | `benchmarks_satlib/` | SATLIB flat200-479 (external test) |
 | `results/` | Experiment outputs |
+| `results_serveur/` | Server results of the two studies + `ANALYSE.md` |
+| `rapport/figures/` | Figures of the project report |
 | `CMakeLists.txt` | Build configuration |
 
 Rebuild the executable after changing C++ files.
